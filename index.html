@@ -3,62 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Top 50 CVEs mais recentes, somente Critical (CVSS 9.0-10.0). Atualizado toda segunda-feira às 05h. Fontes: NVD e CISA.">
-<title>Top 50 CVEs mais recentes — Critical (CVSS 9.0–10.0)</title>
+<meta name="description" content="Top 50 CVEs mais recentes, somente Critical (CVSS 9.0-10.0), e consulta ao vivo de qualquer CVE na base pública do NVD. Atualizado toda segunda-feira às 05h.">
+<title>Top 50 CVEs mais recentes — Critical (CVSS 9.0–10.0) + Consulta NVD</title>
 <style>
-:root{--bg:#f8fafc;--surface:#ffffff;--text:#0f172a;--muted:#475569;--border:#e2e8f0;--accent:#b91c1c;--accent-bg:#fef2f2;--alert-bg:#fef3c7;--alert-border:#d97706;--chip:#f1f5f9;--focus:#2563eb}
-@media (prefers-color-scheme: dark){:root{--bg:#0f172a;--surface:#1e293b;--text:#f1f5f9;--muted:#cbd5e1;--border:#334155;--accent:#f87171;--accent-bg:#450a0a;--alert-bg:#451a03;--alert-border:#f59e0b;--chip:#334155;--focus:#93c5fd}}
+:root{
+--bg:#f6f7fb;--surface:rgba(255,255,255,.78);--surface-solid:#ffffff;--text:#0f172a;--muted:#475569;
+--border:rgba(15,23,42,.10);--accent:#b91c1c;--accent2:#7c3aed;--focus:#2563eb;
+--alert-bg:#fef3c7;--alert-border:#d97706;--chip:rgba(255,255,255,.16);
+--shadow:0 10px 30px rgba(15,23,42,.08);--radius:20px;
+--grad:linear-gradient(135deg,#0b1220 0%,#7f1d1d 52%,#b91c1c 100%);
+}
+@media (prefers-color-scheme: dark){
+:root{--bg:#0b1220;--surface:rgba(30,41,59,.72);--surface-solid:#1e293b;--text:#f1f5f9;--muted:#cbd5e1;
+--border:rgba(241,245,249,.14);--accent:#f87171;--accent2:#a78bfa;--focus:#93c5fd;
+--alert-bg:#451a03;--alert-border:#f59e0b;--shadow:0 10px 30px rgba(0,0,0,.35);
+--grad:linear-gradient(135deg,#020617 0%,#450a0a 55%,#7f1d1d 100%)}
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;color:var(--text);line-height:1.6;
+background:var(--bg) radial-gradient(900px 320px at 85% -5%,rgba(185,28,28,.14),transparent 60%),
+radial-gradient(700px 300px at 5% 0%,rgba(124,58,237,.12),transparent 60%)}
 a{color:var(--focus)}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px 48px}
-header{background:var(--surface);border-bottom:1px solid var(--border);padding:28px 0 20px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px 56px}
+header{background:var(--grad);color:#fff;padding:44px 0 30px;border-radius:0 0 28px 28px;box-shadow:var(--shadow)}
 header .wrap{padding-bottom:0}
-.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:700;color:var(--accent)}
-h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:8px 0}
-.lead{color:var(--muted);max-width:70ch}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.meta span{background:var(--chip);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:24px 0}
-.stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px}
-.stat b{display:block;font-size:28px;line-height:1.1}
+.eyebrow{text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:800;color:#fecaca}
+h1{font-size:clamp(28px,4.5vw,44px);line-height:1.08;margin:10px 0;letter-spacing:-.02em}
+.lead{color:rgba(255,255,255,.88);max-width:72ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{background:var(--chip);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);border-radius:999px;padding:5px 13px;font-size:13px}
+nav.toc{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+nav.toc a{color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:600;font-size:14px;transition:.25s}
+nav.toc a:hover{background:rgba(255,255,255,.28);transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:26px 0}
+.stat{background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease}
+.stat:hover{transform:translateY(-3px)}
+.stat b{display:block;font-size:30px;line-height:1.05;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{color:var(--muted);font-size:13px}
-.alert{background:var(--alert-bg);border:1px solid var(--alert-border);border-radius:14px;padding:18px;margin:0 0 24px}
+.panel{background:var(--surface);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:24px;padding:24px;margin:0 0 26px;box-shadow:var(--shadow)}
+.panel h2{margin:0 0 6px;font-size:22px;letter-spacing:-.01em}
+.panel p.hint{color:var(--muted);margin:0 0 16px}
+.alert{background:var(--alert-bg);border:1px solid var(--alert-border);border-radius:var(--radius);padding:18px 20px;margin:0 0 26px}
 .alert h2{margin:0 0 8px;font-size:17px}
 .alert ul{margin:0;padding-left:20px}
-.controls{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;display:grid;gap:12px;grid-template-columns:2fr 1fr 1fr 1fr}
-.controls label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px}
-.controls input,.controls select{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:15px}
-.controls input:focus,.controls select:focus,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.lookup-form{display:flex;flex-wrap:wrap;gap:10px}
+.lookup-form input{flex:1;min-width:220px;padding:13px 16px;border:1px solid var(--border);border-radius:999px;background:var(--surface-solid);color:var(--text);font-size:16px}
+.btn{border:0;border-radius:999px;padding:13px 22px;font-size:15px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--accent),#dc2626);box-shadow:0 6px 18px rgba(185,28,28,.35);transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.examples span{color:var(--muted);font-size:13px}
+.chip{border:1px solid var(--border);background:var(--surface-solid);color:var(--text);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--accent);transform:translateY(-1px)}
+.rate-note{font-size:13px;color:var(--muted);margin:12px 0 0}
+.status{margin:16px 0 0;font-weight:600}
+.status[role="status"]{min-height:1.4em}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lookup-result{animation:fadeSlide .35s ease}
+.lookup-result .card{margin-top:14px}
+.error{background:#fef2f2;border:1px solid #fca5a5;color:#7f1d1d;border-radius:14px;padding:14px 16px;margin-top:14px}
+@media (prefers-color-scheme: dark){.error{background:#450a0a;border-color:#7f1d1d;color:#fecaca}}
+.controls{background:var(--surface);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:var(--radius);padding:18px;display:grid;gap:12px;grid-template-columns:2fr 1fr 1fr 1fr;box-shadow:var(--shadow)}
+.controls label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px}
+.controls input,.controls select{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;background:var(--surface-solid);color:var(--text);font-size:15px}
+input:focus,select:focus,summary:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 #count{color:var(--muted);font-size:14px;margin:16px 0 0}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;margin:12px 0;overflow:hidden}
-.card summary{list-style:none;cursor:pointer;padding:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.card{background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);margin:12px 0;overflow:hidden;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-2px)}
+.card summary{list-style:none;cursor:pointer;padding:17px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .card summary::-webkit-details-marker{display:none}
+.card[open ] .body{animation:fadeSlide .3s ease}
 .rank{color:var(--muted);font-size:13px;min-width:28px}
-.cve-id{font-weight:700}
+.cve-id{font-weight:800}
 .prod{color:var(--muted);flex:1;min-width:180px}
-.badge{background:var(--accent);color:#fff;font-weight:700;border-radius:999px;padding:3px 10px;font-size:13px;white-space:nowrap}
-.card .body{border-top:1px solid var(--border);padding:4px 18px 16px}
+.badge{background:linear-gradient(135deg,var(--accent),#dc2626);color:#fff;font-weight:800;border-radius:999px;padding:3px 11px;font-size:13px;white-space:nowrap}
+.card .body{border-top:1px solid var(--border);padding:6px 20px 18px}
 .card dl{display:grid;grid-template-columns:180px 1fr;gap:6px 16px}
 .card dt{font-weight:700;font-size:14px}
 .card dd{margin:0}
-section{margin-top:32px}
-section h2{font-size:21px}
-.near{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin:12px 0}
-footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color:var(--muted);font-size:14px}
-@media (max-width:640px){.controls{grid-template-columns:1fr}.card dl{grid-template-columns:1fr}.card dd{margin-bottom:8px}}
+section{margin-top:36px}
+section h2{font-size:23px;letter-spacing:-.01em}
+.near{background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin:12px 0;box-shadow:var(--shadow)}
+footer{border-top:1px solid var(--border);margin-top:44px;padding-top:22px;color:var(--muted);font-size:14px}
+@media (max-width:640px){.controls{grid-template-columns:1fr}.card dl{grid-template-columns:1fr}.card dd{margin-bottom:8px}header{border-radius:0 0 20px 20px}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <p class="eyebrow">Segurança &middot; Vulnerabilidades críticas</p>
 <h1>Top 50 CVEs mais recentes</h1>
-<p class="lead">As 50 CVEs mais recentes com severidade Critical (CVSS 9.0–10.0), ordenadas por data de publicação e depois por CVSS. Cada item traz produto, descrição, impacto, correção e o link oficial no NVD.</p>
+<p class="lead">As 50 CVEs mais recentes com severidade Critical (CVSS 9.0–10.0), ordenadas por data de publicação e depois por CVSS. Abaixo você também pode consultar qualquer CVE na base pública do NVD — mesmo fora do Top 50.</p>
 <div class="meta" role="list">
 <span role="listitem">Última atualização: 10 dez 2026, 12:00 UTC</span>
 <span role="listitem">Próxima atualização: segunda-feira, 05h (America/Sao_Paulo)</span>
 <span role="listitem">Fontes: NVD &middot; CISA</span>
 </div>
+<nav class="toc" aria-label="Atalhos"><a href="#lookup">Consultar qualquer CVE</a><a href="#top50">Ver Top 50</a><a href="#near">Quase entraram</a></nav>
 </div></header>
 <main class="wrap">
 <div class="stats" role="list" aria-label="Estatísticas">
@@ -69,7 +113,6 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 <div class="stat" role="listitem"><b>21</b><span>publicadas em 10 dez</span></div>
 <div class="stat" role="listitem"><b>29</b><span>publicadas em 9 dez</span></div>
 </div>
-
 <div class="alert" role="alert">
 <h2>⚠ Exploração confirmada — priorizar</h2>
 <ul>
@@ -77,9 +120,29 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 <li><strong>CVE-2026-147577 — Fortinet FortiManager / FortiAnalyzer</strong> (9,8): exploração em campo confirmada pela Fortinet. Corrigir para 8.0.3 ou 7.6.9.</li>
 </ul>
 </div>
-
-<div class="controls" role="search" aria-label="Buscar e filtrar CVEs">
-<div><label for="q">Buscar</label><input id="q" type="search" placeholder="CVE, produto ou palavra…" autocomplete="off"></div>
+<section class="panel" id="lookup" aria-labelledby="lookup-h">
+<h2 id="lookup-h">Consultar qualquer CVE</h2>
+<p class="hint">Digite um ID de CVE (ex.: <code>CVE-2026-142748</code>) ou uma palavra-chave / produto (ex.: <code>Fortinet</code>). A consulta vai direto do seu navegador para a API pública do NVD — sem backend, sem login e sem chave.</p>
+<form class="lookup-form" onsubmit="return false" role="search" aria-label="Consultar qualquer CVE no NVD">
+<label class="sr-only" for="lookup-q" style="position:absolute;left:-9999px">ID de CVE ou palavra-chave</label>
+<input id="lookup-q" type="search" placeholder="CVE-2026-142748 ou Fortinet…" autocomplete="off" spellcheck="false" aria-describedby="lookup-note">
+<button class="btn" id="lookup-btn" type="button">Consultar</button>
+<button class="chip" id="lookup-clear" type="button">Limpar</button>
+</form>
+<div class="examples"><span>Exemplos:</span>
+<button class="chip" type="button" data-example="CVE-2026-142748">CVE-2026-142748 (NemesIIS)</button>
+<button class="chip" type="button" data-example="CVE-2026-145693">CVE-2026-145693 (Exchange)</button>
+<button class="chip" type="button" data-example="Fortinet">Fortinet</button>
+<button class="chip" type="button" data-example="WordPress">WordPress</button>
+</div>
+<p class="rate-note" id="lookup-note">Limite do NVD sem chave de API: <strong>5 consultas a cada 30 segundos</strong>. A busca por palavra-chave espera 600 ms após você parar de digitar; um ID completo é consultado na hora. Os resultados vêm do NVD em tempo real e podem incluir CVEs fora do Top 50.</p>
+<p class="status" id="lookup-status" role="status" aria-live="polite"></p>
+<div id="lookup-results" aria-live="polite"></div>
+</section>
+<section id="top50" aria-labelledby="top50-h">
+<h2 id="top50-h">Top 50 — Critical</h2>
+<div class="controls" role="search" aria-label="Buscar e filtrar CVEs do Top 50">
+<div><label for="q">Buscar no Top 50</label><input id="q" type="search" placeholder="CVE, produto ou palavra…" autocomplete="off"></div>
 <div><label for="fscore">CVSS mínima</label><select id="fscore"><option value="">Todas</option><option value="10">10,0</option><option value="9.9">9,9 ou mais</option><option value="9.8">9,8 ou mais</option><option value="9.5">9,5 ou mais</option><option value="9.0">9,0 ou mais</option></select></div>
 <div><label for="fdate">Data</label><select id="fdate"><option value="">Todas</option><option value="2026-12-10">10 dez 2026</option><option value="2026-12-09">9 dez 2026</option></select></div>
 <div><label for="sort">Ordenar por</label><select id="sort"><option value="rank">Mais recentes</option><option value="score">Maior CVSS</option><option value="date">Data (mais recente)</option><option value="cve">CVE (A–Z)</option></select></div>
@@ -103,7 +166,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-148955" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.9" data-date="2026-12-10" data-search="cve-2026-148952 d-link dir-685 a vulnerability was determined in d-link dir-685 1.01/2.02b02. the affected element is the function is_valid_dt_time of the file /usr/sbin/cm.cgi of the component cgi. this manipulation of the argument starttime causes stack-based buffer overflow. the attack can be initiated remotely. the exploit has been publicly disclosed and may be utilized." data-rank="2">
+</details>
+<details class="card" data-score="9.9" data-date="2026-12-10" data-search="cve-2026-148952 d-link dir-685 a vulnerability was determined in d-link dir-685 1.01/2.02b02. the affected element is the function is_valid_dt_time of the file /usr/sbin/cm.cgi of the component cgi. this manipulation of the argument starttime causes stack-based buffer overflow. the attack can be initiated remotely. the exploit has been publicly disclosed and may be utilized." data-rank="2">
 <summary>
 <span class="rank">#2</span>
 <span class="cve-id">CVE-2026-148952</span>
@@ -120,7 +184,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-148952" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-10" data-search="cve-2026-94303 janitza electronics umg 509-pro; janitza electronics umg 512-pro; janitza electronics umg 604-pro the firmware update process checks a device-model identifier and an unkeyed md5 checksum but does not verify a vendor signature. an unauthenticated remote attacker who can deliver an image through the update paths can modify the image and its checksum, causing the device to install and execute attacker-controlled firmware. the reported ftp and http upload paths accept factory-default administrative credentials. in combination with cve-2026-94302, unauthenticated configuration writes may permit firmware staging and installation without those credentials." data-rank="3">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-10" data-search="cve-2026-94303 janitza electronics umg 509-pro; janitza electronics umg 512-pro; janitza electronics umg 604-pro the firmware update process checks a device-model identifier and an unkeyed md5 checksum but does not verify a vendor signature. an unauthenticated remote attacker who can deliver an image through the update paths can modify the image and its checksum, causing the device to install and execute attacker-controlled firmware. the reported ftp and http upload paths accept factory-default administrative credentials. in combination with cve-2026-94302, unauthenticated configuration writes may permit firmware staging and installation without those credentials." data-rank="3">
 <summary>
 <span class="rank">#3</span>
 <span class="cve-id">CVE-2026-94303</span>
@@ -137,7 +202,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-94303" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-10" data-search="cve-2026-94302 janitza electronics umg 509-pro; janitza electronics umg 512-pro; janitza electronics umg 604-pro the device processes http query parameters that write configuration variables before performing authentication and request routing. unauthenticated clients can also write configuration through modbus/tcp and rtu-over-tcp. an unauthenticated remote attacker can alter device and network settings, initiate firmware updates or trigger a device reset." data-rank="4">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-10" data-search="cve-2026-94302 janitza electronics umg 509-pro; janitza electronics umg 512-pro; janitza electronics umg 604-pro the device processes http query parameters that write configuration variables before performing authentication and request routing. unauthenticated clients can also write configuration through modbus/tcp and rtu-over-tcp. an unauthenticated remote attacker can alter device and network settings, initiate firmware updates or trigger a device reset." data-rank="4">
 <summary>
 <span class="rank">#4</span>
 <span class="cve-id">CVE-2026-94302</span>
@@ -154,7 +220,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-94302" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-10" data-search="cve-2026-130636 laforgej infocob crm forms the infocob crm forms plugin for wordpress is vulnerable to arbitrary file upload in all versions up to, and including, 2.7.0 via the persistonefile function. this is due to missing file-type validation in the persistonefile function, which copies every raw $_files entry without any field-name whitelist, extension check, or mime-type validation, preserving the attacker-controlled file extension verbatim in the stored filename. this makes it possible for unauthenticated attackers to upload files that may be executable, which makes remote code execution possible. the plugin writes an apache-s…" data-rank="5">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-10" data-search="cve-2026-130636 laforgej infocob crm forms the infocob crm forms plugin for wordpress is vulnerable to arbitrary file upload in all versions up to, and including, 2.7.0 via the persistonefile function. this is due to missing file-type validation in the persistonefile function, which copies every raw $_files entry without any field-name whitelist, extension check, or mime-type validation, preserving the attacker-controlled file extension verbatim in the stored filename. this makes it possible for unauthenticated attackers to upload files that may be executable, which makes remote code execution possible. the plugin writes an apache-s…" data-rank="5">
 <summary>
 <span class="rank">#5</span>
 <span class="cve-id">CVE-2026-130636</span>
@@ -171,7 +238,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-130636" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-10" data-search="cve-2026-129842 signum teknoloji tanıtım ve eğitim windesk.fm improper neutralization of special elements used in an sql command (&#x27;sql injection&#x27;) vulnerability in signum teknoloji tanıtım ve eğitim windesk.fm allows sql injection. this issue affects windesk.fm: from 2026-02-27 through 2026-12-01." data-rank="6">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-10" data-search="cve-2026-129842 signum teknoloji tanıtım ve eğitim windesk.fm improper neutralization of special elements used in an sql command (&#x27;sql injection&#x27;) vulnerability in signum teknoloji tanıtım ve eğitim windesk.fm allows sql injection. this issue affects windesk.fm: from 2026-02-27 through 2026-12-01." data-rank="6">
 <summary>
 <span class="rank">#6</span>
 <span class="cve-id">CVE-2026-129842</span>
@@ -188,7 +256,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-129842" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-10" data-search="cve-2026-116625 dgamoni locateandfilter the locateandfilter plugin for wordpress is vulnerable to remote code execution in all versions up to, and including, 1.7.1 via the &#x27;locate-anything-marker-symbol&#x27; parameter. this is due to missing authentication and nonce validation on both the directly accessible preview partial and the nopriv getmarkers ajax handler, combined with unsanitized marker input written to a cache file that is subsequently executed via include. this makes it possible for unauthenticated attackers to execute code on the server. this is exploitable in two unauthenticated post requests with no cookie or nonce requ…" data-rank="7">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-10" data-search="cve-2026-116625 dgamoni locateandfilter the locateandfilter plugin for wordpress is vulnerable to remote code execution in all versions up to, and including, 1.7.1 via the &#x27;locate-anything-marker-symbol&#x27; parameter. this is due to missing authentication and nonce validation on both the directly accessible preview partial and the nopriv getmarkers ajax handler, combined with unsanitized marker input written to a cache file that is subsequently executed via include. this makes it possible for unauthenticated attackers to execute code on the server. this is exploitable in two unauthenticated post requests with no cookie or nonce requ…" data-rank="7">
 <summary>
 <span class="rank">#7</span>
 <span class="cve-id">CVE-2026-116625</span>
@@ -205,7 +274,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-116625" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.5" data-date="2026-12-10" data-search="cve-2026-141957 extensionsforjoomla.com vikappointments extension for joomla joomla extension - extensionsforjoomla.com - unauthenticated unrestricted file upload in custom fields in vikappointments extension 1.0.0-1.7.11 - the file upload custom field in the booking form and the order fields update task did not block dangerous file extensions, allowing unauthenticated users to upload executable files when the allowed extensions are configured permissively." data-rank="8">
+</details>
+<details class="card" data-score="9.5" data-date="2026-12-10" data-search="cve-2026-141957 extensionsforjoomla.com vikappointments extension for joomla joomla extension - extensionsforjoomla.com - unauthenticated unrestricted file upload in custom fields in vikappointments extension 1.0.0-1.7.11 - the file upload custom field in the booking form and the order fields update task did not block dangerous file extensions, allowing unauthenticated users to upload executable files when the allowed extensions are configured permissively." data-rank="8">
 <summary>
 <span class="rank">#8</span>
 <span class="cve-id">CVE-2026-141957</span>
@@ -222,7 +292,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-141957" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.5" data-date="2026-12-10" data-search="cve-2026-136772 joomboost.com joomgrabber extension for joomla joomla extension - joomboost.com - unrestricted file upload via grabbed files in joomgrabber extension 1.0.0-6.1.7 - grabbed images, attachments, documents, email attachments and docman files were saved without restricting file extensions, image content and url schemes, allowing files with dangerous types to be stored on the site." data-rank="9">
+</details>
+<details class="card" data-score="9.5" data-date="2026-12-10" data-search="cve-2026-136772 joomboost.com joomgrabber extension for joomla joomla extension - joomboost.com - unrestricted file upload via grabbed files in joomgrabber extension 1.0.0-6.1.7 - grabbed images, attachments, documents, email attachments and docman files were saved without restricting file extensions, image content and url schemes, allowing files with dangerous types to be stored on the site." data-rank="9">
 <summary>
 <span class="rank">#9</span>
 <span class="cve-id">CVE-2026-136772</span>
@@ -239,7 +310,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-136772" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.3" data-date="2026-12-10" data-search="cve-2026-94182 papercut papercut ng/mf a weak authentication vulnerability exists in papercut ng/mf’s xml-rpc system. under some circumstances an attacker can obtain a valid token which may then be used to abuse restricted functionality." data-rank="10">
+</details>
+<details class="card" data-score="9.3" data-date="2026-12-10" data-search="cve-2026-94182 papercut papercut ng/mf a weak authentication vulnerability exists in papercut ng/mf’s xml-rpc system. under some circumstances an attacker can obtain a valid token which may then be used to abuse restricted functionality." data-rank="10">
 <summary>
 <span class="rank">#10</span>
 <span class="cve-id">CVE-2026-94182</span>
@@ -256,7 +328,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-94182" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.3" data-date="2026-12-10" data-search="cve-2026-141960 extensionsforjoomla.com vikappointments extension for joomla joomla extension - extensionsforjoomla.com - unauthenticated sql injection in rating filters in vikappointments extension 1.0.0-1.7.9 - the front-end rating filters were not properly validated before being used in an sql query, allowing unauthenticated sql injection." data-rank="11">
+</details>
+<details class="card" data-score="9.3" data-date="2026-12-10" data-search="cve-2026-141960 extensionsforjoomla.com vikappointments extension for joomla joomla extension - extensionsforjoomla.com - unauthenticated sql injection in rating filters in vikappointments extension 1.0.0-1.7.9 - the front-end rating filters were not properly validated before being used in an sql query, allowing unauthenticated sql injection." data-rank="11">
 <summary>
 <span class="rank">#11</span>
 <span class="cve-id">CVE-2026-141960</span>
@@ -273,7 +346,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-141960" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.2" data-date="2026-12-10" data-search="cve-2026-85099 papercut papercut ng/mf an authentication bypass vulnerability exists in papercut ng/mf multi-server synchronization components. under specific multi-server configurations, an unauthenticated remote attacker with network access to both a site server and an application server can obtain internal server identifiers and impersonate a site server, leading to unauthorized access to database synchronization data." data-rank="12">
+</details>
+<details class="card" data-score="9.2" data-date="2026-12-10" data-search="cve-2026-85099 papercut papercut ng/mf an authentication bypass vulnerability exists in papercut ng/mf multi-server synchronization components. under specific multi-server configurations, an unauthenticated remote attacker with network access to both a site server and an application server can obtain internal server identifiers and impersonate a site server, leading to unauthorized access to database synchronization data." data-rank="12">
 <summary>
 <span class="rank">#12</span>
 <span class="cve-id">CVE-2026-85099</span>
@@ -290,7 +364,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-85099" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.2" data-date="2026-12-10" data-search="cve-2026-149213 webmin usermin; webmin webmin webmin before 2.680 and usermin before 2.580 contain a crlf injection vulnerability in validate_external_user in miniserv-lib.pl that allows unauthenticated remote attackers to log in as other users. attackers can send http basic passwords containing newlines to desynchronize the shared extauth helper socket, then claim a queued ok reply as root to execute commands." data-rank="13">
+</details>
+<details class="card" data-score="9.2" data-date="2026-12-10" data-search="cve-2026-149213 webmin usermin; webmin webmin webmin before 2.680 and usermin before 2.580 contain a crlf injection vulnerability in validate_external_user in miniserv-lib.pl that allows unauthenticated remote attackers to log in as other users. attackers can send http basic passwords containing newlines to desynchronize the shared extauth helper socket, then claim a queued ok reply as root to execute commands." data-rank="13">
 <summary>
 <span class="rank">#13</span>
 <span class="cve-id">CVE-2026-149213</span>
@@ -307,7 +382,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-149213" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.2" data-date="2026-12-10" data-search="cve-2026-142369 bitcrowd chromic_pdf deserialization of untrusted data vulnerability in chromicpdf.plug in bitcrowd chromic_pdf allows an unauthenticated remote attacker to execute code on the server via a crafted chromic_pdf_cookie request cookie. chromicpdf.plug.call/2 in lib/chromic_pdf/plug.ex decodes the cookie with plug.crypto.non_executable_binary_to_term/2 and only then verifies the signature of the token inside the decoded term. the decode step accepts maps that have a __struct__ key, so the client selects the struct that reaches plug.crypto.verify/4. with plug_crypto before 2.2.1, a struct in that position raises a f…" data-rank="14">
+</details>
+<details class="card" data-score="9.2" data-date="2026-12-10" data-search="cve-2026-142369 bitcrowd chromic_pdf deserialization of untrusted data vulnerability in chromicpdf.plug in bitcrowd chromic_pdf allows an unauthenticated remote attacker to execute code on the server via a crafted chromic_pdf_cookie request cookie. chromicpdf.plug.call/2 in lib/chromic_pdf/plug.ex decodes the cookie with plug.crypto.non_executable_binary_to_term/2 and only then verifies the signature of the token inside the decoded term. the decode step accepts maps that have a __struct__ key, so the client selects the struct that reaches plug.crypto.verify/4. with plug_crypto before 2.2.1, a struct in that position raises a f…" data-rank="14">
 <summary>
 <span class="rank">#14</span>
 <span class="cve-id">CVE-2026-142369</span>
@@ -324,7 +400,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-142369" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.2" data-date="2026-12-10" data-search="cve-2026-137800 lenze c430; lenze c520; lenze c550 an unauthenticated remote attacker in a man-in-the-middle position is able to read and modify opc ua pubsub communication between the affected devices." data-rank="15">
+</details>
+<details class="card" data-score="9.2" data-date="2026-12-10" data-search="cve-2026-137800 lenze c430; lenze c520; lenze c550 an unauthenticated remote attacker in a man-in-the-middle position is able to read and modify opc ua pubsub communication between the affected devices." data-rank="15">
 <summary>
 <span class="rank">#15</span>
 <span class="cve-id">CVE-2026-137800</span>
@@ -341,7 +418,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-137800" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.1" data-date="2026-12-10" data-search="cve-2026-148954 d-link dir-816 a vulnerability was identified in d-link dir-816 1.01cnb04. the impacted element is the function check of the file /cgi-bin/upload.cgi of the component firmware upgrade handler. such manipulation leads to insufficient verification of data authenticity. the attack can be launched remotely. the exploit is publicly available and might be used." data-rank="16">
+</details>
+<details class="card" data-score="9.1" data-date="2026-12-10" data-search="cve-2026-148954 d-link dir-816 a vulnerability was identified in d-link dir-816 1.01cnb04. the impacted element is the function check of the file /cgi-bin/upload.cgi of the component firmware upgrade handler. such manipulation leads to insufficient verification of data authenticity. the attack can be launched remotely. the exploit is publicly available and might be used." data-rank="16">
 <summary>
 <span class="rank">#16</span>
 <span class="cve-id">CVE-2026-148954</span>
@@ -358,7 +436,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-148954" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.1" data-date="2026-12-10" data-search="cve-2026-142540 databasebackup wp database backup – unlimited database &amp; files backup by backup for wp the wp database backup – unlimited database &amp; files backup by backup for wp plugin for wordpress is vulnerable to arbitrary file write leading to remote code execution in all versions up to, and including, 7.16 via the migration upload/extract ajax handlers (&#x27;wpdbbkp_upload_site_chunk&#x27; and &#x27;wpdbbkp_extract_uploaded_site&#x27;). on a wordpress multisite network these handlers authorize on the per-subsite &#x27;manage_options&#x27; capability but write the extracted archive into the network-shared wp-content/themes directory, which should only be writable by a network super admin (is_super_admin()/manage_ne…" data-rank="17">
+</details>
+<details class="card" data-score="9.1" data-date="2026-12-10" data-search="cve-2026-142540 databasebackup wp database backup – unlimited database &amp; files backup by backup for wp the wp database backup – unlimited database &amp; files backup by backup for wp plugin for wordpress is vulnerable to arbitrary file write leading to remote code execution in all versions up to, and including, 7.16 via the migration upload/extract ajax handlers (&#x27;wpdbbkp_upload_site_chunk&#x27; and &#x27;wpdbbkp_extract_uploaded_site&#x27;). on a wordpress multisite network these handlers authorize on the per-subsite &#x27;manage_options&#x27; capability but write the extracted archive into the network-shared wp-content/themes directory, which should only be writable by a network super admin (is_super_admin()/manage_ne…" data-rank="17">
 <summary>
 <span class="rank">#17</span>
 <span class="cve-id">CVE-2026-142540</span>
@@ -375,7 +454,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-142540" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.1" data-date="2026-12-10" data-search="cve-2026-131840 properfraction profilepress – paid membership, online courses (lms), ecommerce, user registration &amp; login form, user profile &amp; restrict content the profilepress – paid membership, online courses (lms), ecommerce, user registration &amp; login form, user profile &amp; restrict content plugin for wordpress is vulnerable to authorization bypass in all versions up to, and including, 4.18.1. this is due to the plugin not properly verifying that a user is authorized to perform an action. this makes it possible for unauthenticated attackers to permanently delete every legacy wp user avatar attachment site-wide, removing post rows, associated metadata, and the underlying files from disk. this is exploitable on any front-end url that does not conta…" data-rank="18">
+</details>
+<details class="card" data-score="9.1" data-date="2026-12-10" data-search="cve-2026-131840 properfraction profilepress – paid membership, online courses (lms), ecommerce, user registration &amp; login form, user profile &amp; restrict content the profilepress – paid membership, online courses (lms), ecommerce, user registration &amp; login form, user profile &amp; restrict content plugin for wordpress is vulnerable to authorization bypass in all versions up to, and including, 4.18.1. this is due to the plugin not properly verifying that a user is authorized to perform an action. this makes it possible for unauthenticated attackers to permanently delete every legacy wp user avatar attachment site-wide, removing post rows, associated metadata, and the underlying files from disk. this is exploitable on any front-end url that does not conta…" data-rank="18">
 <summary>
 <span class="rank">#18</span>
 <span class="cve-id">CVE-2026-131840</span>
@@ -392,7 +472,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-131840" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.1" data-date="2026-12-10" data-search="cve-2026-10728 mbed tls mbed tls incorrect interpretation of the basicconstraints extension in certain x.509 certificates when the ca boolean field is omitted and pathlenconstraint is included. under specific conditions, the library might treat a certificate that is not a certificate authority as one and accept certificates signed by it. exploitation of this vulnerability could allow for tls service spoofing and compromise the confidentiality or integrity of communications. for this to occur, the tampered certificate must be accepted into a trusted store or retain its incorrect encoding during the issuance process." data-rank="19">
+</details>
+<details class="card" data-score="9.1" data-date="2026-12-10" data-search="cve-2026-10728 mbed tls mbed tls incorrect interpretation of the basicconstraints extension in certain x.509 certificates when the ca boolean field is omitted and pathlenconstraint is included. under specific conditions, the library might treat a certificate that is not a certificate authority as one and accept certificates signed by it. exploitation of this vulnerability could allow for tls service spoofing and compromise the confidentiality or integrity of communications. for this to occur, the tampered certificate must be accepted into a trusted store or retain its incorrect encoding during the issuance process." data-rank="19">
 <summary>
 <span class="rank">#19</span>
 <span class="cve-id">CVE-2026-10728</span>
@@ -409,7 +490,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-10728" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.0" data-date="2026-12-10" data-search="cve-2026-6894 papercut print deploy; papercut print deploy client an issue was identified in the update synchronization mechanism of the print deploy component of papercut ng/mf. the application’s update service automatically retrieves and processes update manifests from the management server to maintain software currency. the vulnerability exists because the service does not perform cryptographic signature verification on the update manifests or the resulting software packages. although the service performs a basic integrity check via a checksum, it lacks a mechanism to verify the authenticity of the source. an attacker with the ability to intercept or r…" data-rank="20">
+</details>
+<details class="card" data-score="9.0" data-date="2026-12-10" data-search="cve-2026-6894 papercut print deploy; papercut print deploy client an issue was identified in the update synchronization mechanism of the print deploy component of papercut ng/mf. the application’s update service automatically retrieves and processes update manifests from the management server to maintain software currency. the vulnerability exists because the service does not perform cryptographic signature verification on the update manifests or the resulting software packages. although the service performs a basic integrity check via a checksum, it lacks a mechanism to verify the authenticity of the source. an attacker with the ability to intercept or r…" data-rank="20">
 <summary>
 <span class="rank">#20</span>
 <span class="cve-id">CVE-2026-6894</span>
@@ -426,7 +508,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-6894" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.0" data-date="2026-12-10" data-search="cve-2026-141215 joomunited.com dropfiles extension for joomla joomla extension - joomunited.com - unrestricted file upload in chunked upload handler in dropfiles extension 1.0.0-6.5.15 - the chunked upload handler did not validate the file extension, allowing users with upload permission to upload files with dangerous types." data-rank="21">
+</details>
+<details class="card" data-score="9.0" data-date="2026-12-10" data-search="cve-2026-141215 joomunited.com dropfiles extension for joomla joomla extension - joomunited.com - unrestricted file upload in chunked upload handler in dropfiles extension 1.0.0-6.5.15 - the chunked upload handler did not validate the file extension, allowing users with upload permission to upload files with dangerous types." data-rank="21">
 <summary>
 <span class="rank">#21</span>
 <span class="cve-id">CVE-2026-141215</span>
@@ -443,7 +526,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-141215" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="10.0" data-date="2026-12-09" data-search="cve-2026-147482 abus secvest a security vulnerability has been detected in abus secvest up to 3.01.31. affected is an unknown function of the component integrated web server. the manipulation leads to stack-based buffer overflow. the attack may be initiated remotely. the exploit has been disclosed publicly and may be used. upgrading to version 3.01.32 is able to address this issue. you should upgrade the affected component." data-rank="22">
+</details>
+<details class="card" data-score="10.0" data-date="2026-12-09" data-search="cve-2026-147482 abus secvest a security vulnerability has been detected in abus secvest up to 3.01.31. affected is an unknown function of the component integrated web server. the manipulation leads to stack-based buffer overflow. the attack may be initiated remotely. the exploit has been disclosed publicly and may be used. upgrading to version 3.01.32 is able to address this issue. you should upgrade the affected component." data-rank="22">
 <summary>
 <span class="rank">#22</span>
 <span class="cve-id">CVE-2026-147482</span>
@@ -460,7 +544,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-147482" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="10.0" data-date="2026-12-09" data-search="cve-2026-118044 unknown black-desk the black-desk wordpress plugin before 1.10.14 does not perform capability or nonce checks on a request handler and does not validate the database identifiers it receives before using them in schema-altering sql statements, allowing unauthenticated attackers to delete columns from and rename arbitrary database tables, including wordpress core tables, resulting in data loss and site unavailability." data-rank="23">
+</details>
+<details class="card" data-score="10.0" data-date="2026-12-09" data-search="cve-2026-118044 unknown black-desk the black-desk wordpress plugin before 1.10.14 does not perform capability or nonce checks on a request handler and does not validate the database identifiers it receives before using them in schema-altering sql statements, allowing unauthenticated attackers to delete columns from and rename arbitrary database tables, including wordpress core tables, resulting in data loss and site unavailability." data-rank="23">
 <summary>
 <span class="rank">#23</span>
 <span class="cve-id">CVE-2026-118044</span>
@@ -477,7 +562,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-118044" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.9" data-date="2026-12-09" data-search="cve-2026-84454 picpeak picpeak picpeak is an open-source, self-hosted photo and video gallery platform for photographers and events. prior to 3.45.1 and 3.89.0-beta.0, an authenticated administrator with backup.restore permission can restore a crafted .picpeak backup through /api/admin/picpeak/import to replace all administrator accounts. in backend/src/routes/adminbackup.js, the handler passes req.user.id as currentadminid even though adminauth supplies req.admin.id. the resulting undefined identifier prevents picpeakimportservice from preserving the current operator through reinjectcurrentadmin(), allowing the backup&#x27;s…" data-rank="24">
+</details>
+<details class="card" data-score="9.9" data-date="2026-12-09" data-search="cve-2026-84454 picpeak picpeak picpeak is an open-source, self-hosted photo and video gallery platform for photographers and events. prior to 3.45.1 and 3.89.0-beta.0, an authenticated administrator with backup.restore permission can restore a crafted .picpeak backup through /api/admin/picpeak/import to replace all administrator accounts. in backend/src/routes/adminbackup.js, the handler passes req.user.id as currentadminid even though adminauth supplies req.admin.id. the resulting undefined identifier prevents picpeakimportservice from preserving the current operator through reinjectcurrentadmin(), allowing the backup&#x27;s…" data-rank="24">
 <summary>
 <span class="rank">#24</span>
 <span class="cve-id">CVE-2026-84454</span>
@@ -494,7 +580,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-84454" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.9" data-date="2026-12-09" data-search="cve-2026-83824 inex ixp-manager ixp manager is a full-stack web application for managing internet exchange points. from 4.7.1 until 7.3.1, authenticated custom-email forms, including the peering manager subsystem, interpret php expressions supplied through the message field as executable template content. an authenticated superuser, or an authenticated customer user with access to peering manager, can cause server-side code execution as the php/web process user. the resulting application-environment compromise can disclose application secrets such as .env and database credentials, modify application data and write files a…" data-rank="25">
+</details>
+<details class="card" data-score="9.9" data-date="2026-12-09" data-search="cve-2026-83824 inex ixp-manager ixp manager is a full-stack web application for managing internet exchange points. from 4.7.1 until 7.3.1, authenticated custom-email forms, including the peering manager subsystem, interpret php expressions supplied through the message field as executable template content. an authenticated superuser, or an authenticated customer user with access to peering manager, can cause server-side code execution as the php/web process user. the resulting application-environment compromise can disclose application secrets such as .env and database credentials, modify application data and write files a…" data-rank="25">
 <summary>
 <span class="rank">#25</span>
 <span class="cve-id">CVE-2026-83824</span>
@@ -511,7 +598,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-83824" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.9" data-date="2026-12-09" data-search="cve-2026-147650 froxlor froxlor froxlor 2.1.0 before 2.3.17 contains a link-following vulnerability in filedir::makecorrectdir(), which resolves only one level of symbolic links, so a two-hop symlink chain bypasses customer home directory containment. authenticated customers with ftp or ssh access can plant such a chain and schedule a datadump.add export so the root cron runs chown -r on directories like /etc, escalating to root." data-rank="26">
+</details>
+<details class="card" data-score="9.9" data-date="2026-12-09" data-search="cve-2026-147650 froxlor froxlor froxlor 2.1.0 before 2.3.17 contains a link-following vulnerability in filedir::makecorrectdir(), which resolves only one level of symbolic links, so a two-hop symlink chain bypasses customer home directory containment. authenticated customers with ftp or ssh access can plant such a chain and schedule a datadump.add export so the root cron runs chown -r on directories like /etc, escalating to root." data-rank="26">
 <summary>
 <span class="rank">#26</span>
 <span class="cve-id">CVE-2026-147650</span>
@@ -528,7 +616,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-147650" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.9" data-date="2026-12-09" data-search="cve-2026-147484 finsys dockhand a vulnerability has been found in finsys dockhand up to 1.0.54. this affects the function savestackcomposefile of the file src/lib/server/stacks.ts of the component stack compose update endpoint. such manipulation of the argument movefromdir leads to path traversal. the attack can be executed remotely. the exploit has been disclosed to the public and may be used. upgrading to version 1.0.55 is able to mitigate this issue. upgrading the affected component is recommended." data-rank="27">
+</details>
+<details class="card" data-score="9.9" data-date="2026-12-09" data-search="cve-2026-147484 finsys dockhand a vulnerability has been found in finsys dockhand up to 1.0.54. this affects the function savestackcomposefile of the file src/lib/server/stacks.ts of the component stack compose update endpoint. such manipulation of the argument movefromdir leads to path traversal. the attack can be executed remotely. the exploit has been disclosed to the public and may be used. upgrading to version 1.0.55 is able to mitigate this issue. upgrading the affected component is recommended." data-rank="27">
 <summary>
 <span class="rank">#27</span>
 <span class="cve-id">CVE-2026-147484</span>
@@ -545,7 +634,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-147484" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.9" data-date="2026-12-09" data-search="cve-2026-144060 pdfcrowd dev team save as pdf unrestricted upload of file with dangerous type vulnerability in pdfcrowd dev team save as pdf save-as-pdf-by-pdfcrowd allows using malicious files.this issue affects save as pdf: from n/a before 5.0.1." data-rank="28">
+</details>
+<details class="card" data-score="9.9" data-date="2026-12-09" data-search="cve-2026-144060 pdfcrowd dev team save as pdf unrestricted upload of file with dangerous type vulnerability in pdfcrowd dev team save as pdf save-as-pdf-by-pdfcrowd allows using malicious files.this issue affects save as pdf: from n/a before 5.0.1." data-rank="28">
 <summary>
 <span class="rank">#28</span>
 <span class="cve-id">CVE-2026-144060</span>
@@ -562,7 +652,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-144060" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.9" data-date="2026-12-09" data-search="cve-2026-128839 unknown sirat demo importer the sirat demo importer wordpress plugin before 0.0.2 does not have authorisation and csrf checks in an ajax action, nor does it restrict where sirat demo importer wordpress plugin before 0.0.2 archives are downloaded from, allowing any authenticated user, such as subscriber, to install an archive from an arbitrary url and achieve remote code execution." data-rank="29">
+</details>
+<details class="card" data-score="9.9" data-date="2026-12-09" data-search="cve-2026-128839 unknown sirat demo importer the sirat demo importer wordpress plugin before 0.0.2 does not have authorisation and csrf checks in an ajax action, nor does it restrict where sirat demo importer wordpress plugin before 0.0.2 archives are downloaded from, allowing any authenticated user, such as subscriber, to install an archive from an arbitrary url and achieve remote code execution." data-rank="29">
 <summary>
 <span class="rank">#29</span>
 <span class="cve-id">CVE-2026-128839</span>
@@ -579,7 +670,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-128839" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-86329 red hat red hat openshift data foundation 4; red hat red hat openshift data foundation 5 a flaw was found in the account_api.create_account endpoint of noobaa, the multi-cloud object gateway used in openshift data foundation. the management api fails to require authentication or verify existing administrative state before allowing the creation of new accounts. an unauthenticated remote attacker can exploit this to create a new account with administrative privileges, obtaining a valid json web token (jwt) that grants full control over the noobaa management interface and its data." data-rank="30">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-86329 red hat red hat openshift data foundation 4; red hat red hat openshift data foundation 5 a flaw was found in the account_api.create_account endpoint of noobaa, the multi-cloud object gateway used in openshift data foundation. the management api fails to require authentication or verify existing administrative state before allowing the creation of new accounts. an unauthenticated remote attacker can exploit this to create a new account with administrative privileges, obtaining a valid json web token (jwt) that grants full control over the noobaa management interface and its data." data-rank="30">
 <summary>
 <span class="rank">#30</span>
 <span class="cve-id">CVE-2026-86329</span>
@@ -596,7 +688,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-86329" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-83804 magnussolution magnusbilling7 magnusbilling is an open-source voip billing, routing, and management platform. in magnusbilling 7 through 7.3.0 and later source builds, the call0800web endpoint in call0800webcontroller.php copies the request parameters number, user, callerid, and max_duration into a generated asterisk call file without rejecting carriage return or line feed characters. because asterisk call files are line-oriented, an unauthenticated attacker who supplies a valid sip account name can inject additional call-file directives and execute arbitrary commands on the server. no fixed version is available as of t…" data-rank="31">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-83804 magnussolution magnusbilling7 magnusbilling is an open-source voip billing, routing, and management platform. in magnusbilling 7 through 7.3.0 and later source builds, the call0800web endpoint in call0800webcontroller.php copies the request parameters number, user, callerid, and max_duration into a generated asterisk call file without rejecting carriage return or line feed characters. because asterisk call files are line-oriented, an unauthenticated attacker who supplies a valid sip account name can inject additional call-file directives and execute arbitrary commands on the server. no fixed version is available as of t…" data-rank="31">
 <summary>
 <span class="rank">#31</span>
 <span class="cve-id">CVE-2026-83804</span>
@@ -613,7 +706,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-83804" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-77402 spiral framework spiral framework is a php framework. prior to 3.13.1 and 3.17.1, the http session component accepts an attacker-controlled sid cookie because spiral\session\session::validid() compares the preg_match() result with !== false, accepting both a match and a non-match. spiral\session\handler\filehandler::getfilename() concatenates the chosen id into a file path without containment. in the default http stack, sid is passed through verbatim and excluded from cookie encryption, so an unauthenticated request can write serialized $_session data and create missing parent directories outside runtime/se…" data-rank="32">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-77402 spiral framework spiral framework is a php framework. prior to 3.13.1 and 3.17.1, the http session component accepts an attacker-controlled sid cookie because spiral\session\session::validid() compares the preg_match() result with !== false, accepting both a match and a non-match. spiral\session\handler\filehandler::getfilename() concatenates the chosen id into a file path without containment. in the default http stack, sid is passed through verbatim and excluded from cookie encryption, so an unauthenticated request can write serialized $_session data and create missing parent directories outside runtime/se…" data-rank="32">
 <summary>
 <span class="rank">#32</span>
 <span class="cve-id">CVE-2026-77402</span>
@@ -630,7 +724,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-77402" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-149137 fortinet fortianalyzer; fortinet fortianalyzer cloud; fortinet fortimanager an improper limitation of a pathname to a restricted directory (&#x27;path traversal&#x27;) vulnerability in fortinet fortianalyzer 8.0.0 through 8.0.1, fortianalyzer 7.6.0 through 7.6.7, fortianalyzer 7.4.0 through 7.4.11, fortianalyzer 7.2.0 through 7.2.12, fortianalyzer cloud 8.0.1, fortianalyzer cloud 7.6.0 through 7.6.7, fortianalyzer cloud 7.4.1 through 7.4.11, fortianalyzer cloud 7.2.1 through 7.2.12, fortimanager 8.0.0 through 8.0.1, fortimanager 7.6.0 through 7.6.7, fortimanager 7.4.0 through 7.4.11, fortimanager 7.2.0 through 7.2.12, fortimanager cloud 8.0.1, fortimanager cloud 7.6.0 throug…" data-rank="33">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-149137 fortinet fortianalyzer; fortinet fortianalyzer cloud; fortinet fortimanager an improper limitation of a pathname to a restricted directory (&#x27;path traversal&#x27;) vulnerability in fortinet fortianalyzer 8.0.0 through 8.0.1, fortianalyzer 7.6.0 through 7.6.7, fortianalyzer 7.4.0 through 7.4.11, fortianalyzer 7.2.0 through 7.2.12, fortianalyzer cloud 8.0.1, fortianalyzer cloud 7.6.0 through 7.6.7, fortianalyzer cloud 7.4.1 through 7.4.11, fortianalyzer cloud 7.2.1 through 7.2.12, fortimanager 8.0.0 through 8.0.1, fortimanager 7.6.0 through 7.6.7, fortimanager 7.4.0 through 7.4.11, fortimanager 7.2.0 through 7.2.12, fortimanager cloud 8.0.1, fortimanager cloud 7.6.0 throug…" data-rank="33">
 <summary>
 <span class="rank">#33</span>
 <span class="cve-id">CVE-2026-149137</span>
@@ -647,7 +742,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-149137" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-149132 cheaper-inference omniroute omniroute before v3.8.52 contains an os command injection vulnerability in the acp registry&#x27;s tokenizeversioncommand function, which allows attackers to bypass the version-probe argument restriction by using backslash-escaped sequences that fold multiple arguments into a single token. attackers can submit a crafted versioncommand such as node\ -e\ require(...) to defeat the safe_version_probe_arg check and achieve remote command execution via execfilesync with shell:true on the server node." data-rank="34">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-149132 cheaper-inference omniroute omniroute before v3.8.52 contains an os command injection vulnerability in the acp registry&#x27;s tokenizeversioncommand function, which allows attackers to bypass the version-probe argument restriction by using backslash-escaped sequences that fold multiple arguments into a single token. attackers can submit a crafted versioncommand such as node\ -e\ require(...) to defeat the safe_version_probe_arg check and achieve remote command execution via execfilesync with shell:true on the server node." data-rank="34">
 <summary>
 <span class="rank">#34</span>
 <span class="cve-id">CVE-2026-149132</span>
@@ -664,7 +760,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-149132" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-148486 arec ci-t10 auto-tracking ptz conferencing camera the ci-t10 auto-tracking ptz conferencing camera developed by arec has an initialization of a resource with an insecure default vulnerability. an unauthenticated remote attacker can read and modify system settings, and reboot the system." data-rank="35">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-148486 arec ci-t10 auto-tracking ptz conferencing camera the ci-t10 auto-tracking ptz conferencing camera developed by arec has an initialization of a resource with an insecure default vulnerability. an unauthenticated remote attacker can read and modify system settings, and reboot the system." data-rank="35">
 <summary>
 <span class="rank">#35</span>
 <span class="cve-id">CVE-2026-148486</span>
@@ -681,7 +778,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-148486" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-147792 openl tablets openl studio openl studio from 5.26.0 before 7.0.0 contains a code injection vulnerability in the anonymous excel comparison endpoint that allows unauthenticated remote attackers to execute arbitrary code by uploading a crafted workbook to post /web/public/compare/xls. to build the comparison, xlsdiff2 runs the openl xlsbinder over each uploaded workbook, which evaluates constants table cell values as java expressions, and /web/public/** is served with authentication disabled, so attackers can run operating system commands as the openl service account." data-rank="36">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-147792 openl tablets openl studio openl studio from 5.26.0 before 7.0.0 contains a code injection vulnerability in the anonymous excel comparison endpoint that allows unauthenticated remote attackers to execute arbitrary code by uploading a crafted workbook to post /web/public/compare/xls. to build the comparison, xlsdiff2 runs the openl xlsbinder over each uploaded workbook, which evaluates constants table cell values as java expressions, and /web/public/** is served with authentication disabled, so attackers can run operating system commands as the openl service account." data-rank="36">
 <summary>
 <span class="rank">#36</span>
 <span class="cve-id">CVE-2026-147792</span>
@@ -698,7 +796,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-147792" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-147791 openl tablets openl studio openl studio before 7.0.0 contains an expression language injection vulnerability in tableeditordispatcher that allows unauthenticated remote attackers to execute arbitrary code by sending a request to a path containing /tableeditor/ under /faces/pages/public/. the dispatcher matches any request uri containing /tableeditor/, concatenates the remaining path into a jakarta el method expression and evaluates it, and /faces/pages/public/** is served with authentication disabled, so attackers can invoke arbitrary java methods and run operating system commands as the openl service account." data-rank="37">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-147791 openl tablets openl studio openl studio before 7.0.0 contains an expression language injection vulnerability in tableeditordispatcher that allows unauthenticated remote attackers to execute arbitrary code by sending a request to a path containing /tableeditor/ under /faces/pages/public/. the dispatcher matches any request uri containing /tableeditor/, concatenates the remaining path into a jakarta el method expression and evaluates it, and /faces/pages/public/** is served with authentication disabled, so attackers can invoke arbitrary java methods and run operating system commands as the openl service account." data-rank="37">
 <summary>
 <span class="rank">#37</span>
 <span class="cve-id">CVE-2026-147791</span>
@@ -715,7 +814,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-147791" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-147665 hickory-dns hickory-dns hickory dns hickory-net 0.26.0-beta.1 before 0.26.4 and hickory-proto through 0.26.0-alpha.1 contain a dnssec validation bypass because dnskey records are not checked to share the name of the ds record they are authenticated against. attackers able to tamper with dns responses can add a crafted ds record from another secure zone they control and a forged dnskey to forge arbitrary records in the child zone." data-rank="38">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-147665 hickory-dns hickory-dns hickory dns hickory-net 0.26.0-beta.1 before 0.26.4 and hickory-proto through 0.26.0-alpha.1 contain a dnssec validation bypass because dnskey records are not checked to share the name of the ds record they are authenticated against. attackers able to tamper with dns responses can add a crafted ds record from another secure zone they control and a forged dnskey to forge arbitrary records in the child zone." data-rank="38">
 <summary>
 <span class="rank">#38</span>
 <span class="cve-id">CVE-2026-147665</span>
@@ -732,7 +832,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-147665" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-147660 hickory-dns hickory-dns hickory dns from 0.26.0-beta.1 before 0.26.4 contains a dnssec validation bypass vulnerability because its validation cache keys entries using only a 64-bit hash value. attackers can construct rrsets with colliding hashes so one rrset&#x27;s validity result applies to another, causing forged dns data to be accepted as authentic." data-rank="39">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-147660 hickory-dns hickory-dns hickory dns from 0.26.0-beta.1 before 0.26.4 contains a dnssec validation bypass vulnerability because its validation cache keys entries using only a 64-bit hash value. attackers can construct rrsets with colliding hashes so one rrset&#x27;s validity result applies to another, causing forged dns data to be accepted as authentic." data-rank="39">
 <summary>
 <span class="rank">#39</span>
 <span class="cve-id">CVE-2026-147660</span>
@@ -749,7 +850,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-147660" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-147577 fortinet fortianalyzer; fortinet fortianalyzer cloud; fortinet fortimanager an improper authentication vulnerability in fortinet fortianalyzer 8.0.1 through 8.0.2, fortianalyzer 7.6.8, fortianalyzer cloud 8.0.1 through 8.0.2, fortianalyzer cloud 7.6.8, fortimanager 8.0.1 through 8.0.2, fortimanager 7.6.8, fortimanager cloud 8.0.1 through 8.0.2, fortimanager cloud 7.6.8 may allow an unauthenticated attacker to execute unauthorized code or commands via crafted http or https requests." data-rank="40">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-147577 fortinet fortianalyzer; fortinet fortianalyzer cloud; fortinet fortimanager an improper authentication vulnerability in fortinet fortianalyzer 8.0.1 through 8.0.2, fortianalyzer 7.6.8, fortianalyzer cloud 8.0.1 through 8.0.2, fortianalyzer cloud 7.6.8, fortimanager 8.0.1 through 8.0.2, fortimanager 7.6.8, fortimanager cloud 8.0.1 through 8.0.2, fortimanager cloud 7.6.8 may allow an unauthenticated attacker to execute unauthorized code or commands via crafted http or https requests." data-rank="40">
 <summary>
 <span class="rank">#40</span>
 <span class="cve-id">CVE-2026-147577</span>
@@ -766,7 +868,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-147577" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-146629 rnoakes3rd nav menu manager the nav menu manager plugin for wordpress is vulnerable to privilege escalation in all versions up to, and including, 3.2.7.1 this is due to the `noakes_menu_manager::shortcode()` handler forwarding all shortcode attributes except `walker` verbatim to `wp_nav_menu()` with no allowlist, allowing the attacker-controlled `fallback_cb` parameter to be dispatched via `call_user_func()` when a non-existent `theme_location` is supplied. this makes it possible for unauthenticated attackers to create a new administrator-level account by supplying `wp_insert_user` as the fallback callable alongside a…" data-rank="41">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-146629 rnoakes3rd nav menu manager the nav menu manager plugin for wordpress is vulnerable to privilege escalation in all versions up to, and including, 3.2.7.1 this is due to the `noakes_menu_manager::shortcode()` handler forwarding all shortcode attributes except `walker` verbatim to `wp_nav_menu()` with no allowlist, allowing the attacker-controlled `fallback_cb` parameter to be dispatched via `call_user_func()` when a non-existent `theme_location` is supplied. this makes it possible for unauthenticated attackers to create a new administrator-level account by supplying `wp_insert_user` as the fallback callable alongside a…" data-rank="41">
 <summary>
 <span class="rank">#41</span>
 <span class="cve-id">CVE-2026-146629</span>
@@ -783,7 +886,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-146629" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-145717 f5 big-ip when big-ip apm is provisioned and a virtual desktop infrastructure (vdi) profile is configured, undisclosed requests may lead to remote code execution (rce). impact: an unauthenticated remote attacker can make the traffic management microkernel (tmm) run attacker-supplied code. there is no control plane exposure; this is a data plane issue only. note: software versions which have reached end of technical support (eots) are not evaluated." data-rank="42">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-145717 f5 big-ip when big-ip apm is provisioned and a virtual desktop infrastructure (vdi) profile is configured, undisclosed requests may lead to remote code execution (rce). impact: an unauthenticated remote attacker can make the traffic management microkernel (tmm) run attacker-supplied code. there is no control plane exposure; this is a data plane issue only. note: software versions which have reached end of technical support (eots) are not evaluated." data-rank="42">
 <summary>
 <span class="rank">#42</span>
 <span class="cve-id">CVE-2026-145717</span>
@@ -800,7 +904,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-145717" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-144061 paul ryan authorizer incorrect privilege assignment vulnerability in paul ryan authorizer authorizer allows privilege escalation.this issue affects authorizer: from n/a through 3.17.3." data-rank="43">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-144061 paul ryan authorizer incorrect privilege assignment vulnerability in paul ryan authorizer authorizer allows privilege escalation.this issue affects authorizer: from n/a through 3.17.3." data-rank="43">
 <summary>
 <span class="rank">#43</span>
 <span class="cve-id">CVE-2026-144061</span>
@@ -817,7 +922,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-144061" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-142383 fortinet fortiweb an improper limitation of a pathname to a restricted directory (&#x27;path traversal&#x27;) vulnerability in fortinet fortiweb 8.0.2 through 8.0.5, fortiweb 7.6.5 through 7.6.9, fortiweb 7.4.10 through 7.4.12, fortiweb 7.2.12 may allow a remote unauthenticated attacker to bypass the authentication and execute any requests as an administrator." data-rank="44">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-142383 fortinet fortiweb an improper limitation of a pathname to a restricted directory (&#x27;path traversal&#x27;) vulnerability in fortinet fortiweb 8.0.2 through 8.0.5, fortiweb 7.6.5 through 7.6.9, fortiweb 7.4.10 through 7.4.12, fortiweb 7.2.12 may allow a remote unauthenticated attacker to bypass the authentication and execute any requests as an administrator." data-rank="44">
 <summary>
 <span class="rank">#44</span>
 <span class="cve-id">CVE-2026-142383</span>
@@ -834,7 +940,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-142383" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-140900 hclsoftware commerce a security vulnerability in hcl commerce 8.0.0.0 through 8.0.4.30 could allow denial of service, disclosure of user personal data, and performing of unauthorized administrative operations." data-rank="45">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-140900 hclsoftware commerce a security vulnerability in hcl commerce 8.0.0.0 through 8.0.4.30 could allow denial of service, disclosure of user personal data, and performing of unauthorized administrative operations." data-rank="45">
 <summary>
 <span class="rank">#45</span>
 <span class="cve-id">CVE-2026-140900</span>
@@ -851,7 +958,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-140900" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-135499 jsonpath-plus jsonpath jsonpath plus (jsonpath-plus) before 11.0.1 contains a sandbox escape vulnerability in the default safe evaluator that allows attackers who can supply jsonpath expressions to execute arbitrary javascript in the embedding node.js process. attackers can use a nested filter expression to obtain the object constructor, retrieve function through a property descriptor, install it as the regexp symbol.match handler, and trigger it through native string matching to run arbitrary code with the privileges of the host process." data-rank="46">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-135499 jsonpath-plus jsonpath jsonpath plus (jsonpath-plus) before 11.0.1 contains a sandbox escape vulnerability in the default safe evaluator that allows attackers who can supply jsonpath expressions to execute arbitrary javascript in the embedding node.js process. attackers can use a nested filter expression to obtain the object constructor, retrieve function through a property descriptor, install it as the regexp symbol.match handler, and trigger it through native string matching to run arbitrary code with the privileges of the host process." data-rank="46">
 <summary>
 <span class="rank">#46</span>
 <span class="cve-id">CVE-2026-135499</span>
@@ -868,7 +976,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-135499" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-133995 lm studio lm studio lm studio mcp tool schema code injection remote code execution vulnerability. this vulnerability allows remote attackers to execute arbitrary code on affected installations of lm studio. authentication is not required to exploit this vulnerability. the specific flaw exists within the processing of mcp tool schemas. the issue results from the lack of proper validation of a user-supplied schema before using it to generate code. an attacker can leverage this vulnerability to execute code in the context of the service account. was zdi-can-31292." data-rank="47">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-133995 lm studio lm studio lm studio mcp tool schema code injection remote code execution vulnerability. this vulnerability allows remote attackers to execute arbitrary code on affected installations of lm studio. authentication is not required to exploit this vulnerability. the specific flaw exists within the processing of mcp tool schemas. the issue results from the lack of proper validation of a user-supplied schema before using it to generate code. an attacker can leverage this vulnerability to execute code in the context of the service account. was zdi-can-31292." data-rank="47">
 <summary>
 <span class="rank">#47</span>
 <span class="cve-id">CVE-2026-133995</span>
@@ -885,7 +994,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-133995" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-126674 unknown helpgent the helpgent wordpress plugin before 3.1.6 does not validate the extension of files uploaded through a route available to unauthenticated users, allowing attackers to upload arbitrary files such as php scripts to the server and leading to remote code execution." data-rank="48">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-126674 unknown helpgent the helpgent wordpress plugin before 3.1.6 does not validate the extension of files uploaded through a route available to unauthenticated users, allowing attackers to upload arbitrary files such as php scripts to the server and leading to remote code execution." data-rank="48">
 <summary>
 <span class="rank">#48</span>
 <span class="cve-id">CVE-2026-126674</span>
@@ -902,7 +1012,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-126674" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-104071 spip contrib acs (agence composants spip) acs (agence composants spip) plugin for spip before 4.3.7, and the 5.1.0 development release, contains a php file inclusion vulnerability in the wrap action handler in action/wrap.php that allows unauthenticated remote attackers to read arbitrary files or execute arbitrary code. attackers can send a get request to spip.php?action=wrap with the cadre parameter set to a local file path, such as config/connect.php containing the database credentials, or to a php://filter chain, which the handler passes directly to include() without securiser_action(), autoriser() or path validation, resulting …" data-rank="49">
+</details>
+<details class="card" data-score="9.8" data-date="2026-12-09" data-search="cve-2026-104071 spip contrib acs (agence composants spip) acs (agence composants spip) plugin for spip before 4.3.7, and the 5.1.0 development release, contains a php file inclusion vulnerability in the wrap action handler in action/wrap.php that allows unauthenticated remote attackers to read arbitrary files or execute arbitrary code. attackers can send a get request to spip.php?action=wrap with the cadre parameter set to a local file path, such as config/connect.php containing the database credentials, or to a php://filter chain, which the handler passes directly to include() without securiser_action(), autoriser() or path validation, resulting …" data-rank="49">
 <summary>
 <span class="rank">#49</span>
 <span class="cve-id">CVE-2026-104071</span>
@@ -919,7 +1030,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </dl>
 <p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-104071" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></p>
 </div>
-</details><details class="card" data-score="9.6" data-date="2026-12-09" data-search="cve-2026-77509 taskosaur taskosaur taskosaur is an open source project management platform with conversational ai for task execution in-app. in 0.1.0 and earlier, taskosaur applies authentication globally but does not consistently enforce tenant authorization. when the optional scope parameter is omitted, get /time-entries, get /organization-members, and get /project-members return records from every organization, exposing other tenants&#x27; time-tracking data and member details, including emails, roles, and last-login metadata. get /time-entries/:id performs no authorization check, and patch and delete /time-entries/:id authori…" data-rank="50">
+</details>
+<details class="card" data-score="9.6" data-date="2026-12-09" data-search="cve-2026-77509 taskosaur taskosaur taskosaur is an open source project management platform with conversational ai for task execution in-app. in 0.1.0 and earlier, taskosaur applies authentication globally but does not consistently enforce tenant authorization. when the optional scope parameter is omitted, get /time-entries, get /organization-members, and get /project-members return records from every organization, exposing other tenants&#x27; time-tracking data and member details, including emails, roles, and last-login metadata. get /time-entries/:id performs no authorization check, and patch and delete /time-entries/:id authori…" data-rank="50">
 <summary>
 <span class="rank">#50</span>
 <span class="cve-id">CVE-2026-77509</span>
@@ -938,46 +1050,161 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding-top:20px;color
 </div>
 </details>
 </div>
-
+</section>
 <section aria-labelledby="near">
 <h2 id="near">Quase entraram</h2>
 <p>Relevantes por exploração confirmada, mas fora do top 50 pela data de publicação:</p>
 <div class="near"><strong>CVE-2026-142748 — NemesIIS</strong> (CVSS 9,8, 8 dez 2026): explorada, no CISA KEV. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></div>
 <div class="near"><strong>CVE-2026-145693 — Microsoft Exchange</strong> (CVSS 9,3, 7 dez 2026): no CISA KEV. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145693" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></div>
+<p>Dica: cole qualquer um desses IDs na consulta acima para ver o registro completo e atualizado no NVD.</p>
 </section>
 </main>
 <footer><div class="wrap">
 <p><strong>Fontes:</strong> NVD (National Vulnerability Database) e CISA KEV, com advisories dos fornecedores. Os scores misturam CVSS v3.1 e v4.0; o valor exibido é o maior entre as métricas do NVD. Confira a versão exata do patch no link NVD de cada CVE antes de aplicar.</p>
-<p><strong>Segurança:</strong> esta página é estática e pública. Não há backend, login, cookies, coleta de dados nem segredos. Os dados de CVE são públicos, do NVD. Veja <a href="SECURITY.md">SECURITY.md</a> e o <a href="README.md">README</a> do repositório.</p>
+<p><strong>Consulta ao vivo:</strong> a busca “Consultar qualquer CVE” usa a API pública NVD 2.0 diretamente do navegador (<code>services.nvd.nist.gov/rest/json/cves/2.0</code>), sem chave de API, sem backend e sem enviar dados a nenhum outro servidor.</p>
+<p><strong>Segurança:</strong> esta página é estática e pública. Não há backend, login, cookies, coleta de dados nem segredos. Veja <a href="SECURITY.md">SECURITY.md</a> e o <a href="README.md">README</a> do repositório.</p>
 </div></footer>
 <script>
 (function(){
-var q=document.getElementById('q'), fs=document.getElementById('fscore'), fd=document.getElementById('fdate'), sort=document.getElementById('sort'), list=document.getElementById('list'), count=document.getElementById('count');
+"use strict";
+/* ---------- Top 50: filter + sort (unchanged data) ---------- */
+var q=document.getElementById('q'), fs=document.getElementById('fscore'),
+    fd=document.getElementById('fdate'), sort=document.getElementById('sort'),
+    list=document.getElementById('list'), count=document.getElementById('count');
 function apply(){
-var t=q.value.trim().toLowerCase(), s=parseFloat(fs.value||'0'), d=fd.value, shown=0;
-var cards=Array.prototype.slice.call(list.querySelectorAll('.card'));
-cards.forEach(function(c){
-var ok=c.dataset.search.indexOf(t)!==-1;
-if(s && parseFloat(c.dataset.score)<s) ok=false;
-if(d && c.dataset.date!==d) ok=false;
-c.style.display=ok?'':'none'; if(ok) shown++;
-});
-count.textContent='Mostrando '+shown+' de 50 CVEs.';
+  var t=q.value.trim().toLowerCase(), s=parseFloat(fs.value||'0'), d=fd.value, shown=0;
+  Array.prototype.slice.call(list.querySelectorAll('.card')).forEach(function(c){
+    var ok=c.dataset.search.indexOf(t)!==-1;
+    if(s && parseFloat(c.dataset.score)<s) ok=false;
+    if(d && c.dataset.date!==d) ok=false;
+    c.style.display=ok?'':'none'; if(ok) shown++;
+  });
+  count.textContent='Mostrando '+shown+' de 50 CVEs.';
 }
 function doSort(){
-var cards=Array.prototype.slice.call(list.querySelectorAll('.card'));
-cards.sort(function(a,b){
-var v=sort.value;
-if(v==='score') return parseFloat(b.dataset.score)-parseFloat(a.dataset.score)||parseInt(a.dataset.rank)-parseInt(b.dataset.rank);
-if(v==='date') return b.dataset.date.localeCompare(a.dataset.date)||parseFloat(b.dataset.score)-parseFloat(a.dataset.score);
-if(v==='cve') return a.querySelector('.cve-id').textContent.localeCompare(b.querySelector('.cve-id').textContent);
-return parseInt(a.dataset.rank)-parseInt(b.dataset.rank);
-});
-cards.forEach(function(c){list.appendChild(c)});
-apply();
+  var cards=Array.prototype.slice.call(list.querySelectorAll('.card'));
+  cards.sort(function(a,b){
+    var v=sort.value;
+    if(v==='score') return parseFloat(b.dataset.score)-parseFloat(a.dataset.score)||parseInt(a.dataset.rank,10)-parseInt(b.dataset.rank,10);
+    if(v==='date') return b.dataset.date.localeCompare(a.dataset.date)||parseFloat(b.dataset.score)-parseFloat(a.dataset.score);
+    if(v==='cve') return a.querySelector('.cve-id').textContent.localeCompare(b.querySelector('.cve-id').textContent);
+    return parseInt(a.dataset.rank,10)-parseInt(b.dataset.rank,10);
+  });
+  cards.forEach(function(c){list.appendChild(c)}); apply();
 }
 [q,fs,fd].forEach(function(e){e.addEventListener('input',apply)});
 sort.addEventListener('change',doSort);
+
+/* ---------- Live lookup: NVD API 2.0, client-side only ---------- */
+var NVD='https://services.nvd.nist.gov/rest/json/cves/2.0';
+var input=document.getElementById('lookup-q'), btn=document.getElementById('lookup-btn'),
+    statusEl=document.getElementById('lookup-status'), results=document.getElementById('lookup-results'),
+    clearBtn=document.getElementById('lookup-clear');
+var recent=[]; /* timestamps of recent requests: NVD allows 5 / 30s without a key */
+function el(tag, cls, text){var n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n;}
+function link(url, text){var a=document.createElement('a'); a.href=url; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent=text; return a;}
+function isCve(s){return /^CVE-\d{4}-\d{4,7}$/i.test(s.trim());}
+function rateLimited(){
+  var now=Date.now(); recent=recent.filter(function(t){return now-t<30000;});
+  if(recent.length>=5) return true;
+  recent.push(now); return false;
+}
+function setStatus(msg, isError){
+  statusEl.textContent=''; statusEl.classList.toggle('error', !!isError);
+  if(msg) statusEl.appendChild(document.createTextNode(msg));
+}
+function bestMetric(metrics){
+  if(!metrics) return null;
+  var cands=[];
+  ['cvssMetricV40','cvssMetricV31','cvssMetricV30','cvssMetricV2'].forEach(function(k){
+    (metrics[k]||[]).forEach(function(m){
+      var d=m.cvssData||{}; if(typeof d.baseScore==='number') cands.push({score:d.baseScore, ver:d.version||k.replace('cvssMetricV','v'), sev:d.baseSeverity||m.baseSeverity||''});
+    });
+  });
+  if(!cands.length) return null;
+  cands.sort(function(a,b){return b.score-a.score;}); return cands[0];
+}
+function products(cve){
+  var out=[], seen={};
+  (cve.configurations||[]).forEach(function(cfg){
+    (cfg.nodes||[]).forEach(function(node){
+      (node.cpeMatch||[]).forEach(function(m){
+        var parts=(m.criteria||'').split(':');
+        if(parts.length>=5){var label=parts[3]+' '+parts[4]; if(!seen[label]){seen[label]=1; out.push(label);}}
+      });
+    });
+  });
+  return out.slice(0,5);
+}
+function renderCve(cve){
+  var wrap=el('article','card lookup-result');
+  var det=document.createElement('details'); det.open=true; det.className='card';
+  var sum=document.createElement('summary');
+  var m=bestMetric(cve.metrics);
+  sum.appendChild(el('span','cve-id',cve.id||'CVE'));
+  var prods=products(cve); sum.appendChild(el('span','prod', prods[0]||'Produto não listado no NVD'));
+  if(m) sum.appendChild(el('span','badge', m.score.toFixed(1)+' · '+m.ver));
+  det.appendChild(sum);
+  var body=el('div','body'); var dl=document.createElement('dl');
+  function row(k,v){dl.appendChild(el('dt',null,k)); var dd=el('dd'); if(typeof v==='string') dd.textContent=v; else dd.appendChild(v); dl.appendChild(dd);}
+  var desc=''; (cve.descriptions||[]).forEach(function(d){if(d.lang==='en' && !desc) desc=d.value;});
+  var cwes=[]; (cve.weaknesses||[]).forEach(function(w){(w.description||[]).forEach(function(d){if(d.value && cwes.indexOf(d.value)<0) cwes.push(d.value);});});
+  row('Produto / fornecedor', prods.length?prods.join('; '):'Não listado no NVD (ver referências)');
+  row('Publicação', (cve.published||'').slice(0,10)+' · '+(m?('CVSS '+m.ver+' · '+(m.sev||'')):'CVSS não atribuída no NVD')+(cwes.length?' · '+cwes.join(', '):''));
+  row('Descrição', desc||'Sem descrição em inglês no NVD.');
+  var refs=document.createElement('span');
+  (cve.references||[]).slice(0,5).forEach(function(r,i){ if(i) refs.appendChild(document.createTextNode(' · ')); refs.appendChild(link(r.url, r.url.replace(/^https?:\/\//,'' ).slice(0,48))); });
+  if((cve.references||[]).length) row('Referências', refs);
+  body.appendChild(dl);
+  var p=el('p'); p.appendChild(link('https://nvd.nist.gov/vuln/detail/'+(cve.id||''), 'Ver no NVD →')); body.appendChild(p);
+  det.appendChild(body); wrap.appendChild(det); return wrap;
+}
+async function lookup(query){
+  query=(query||'').trim(); if(!query){ setStatus('Digite um ID de CVE ou uma palavra-chave.'); return; }
+  if(rateLimited()){ setStatus('Limite do NVD atingido: sem chave de API são 5 consultas a cada 30 segundos. Aguarde alguns segundos e tente de novo.', true); return; }
+  btn.disabled=true; results.textContent='';
+  setStatus(''); statusEl.appendChild(el('span','spinner')); statusEl.appendChild(document.createTextNode('Consultando o NVD…'));
+  var url = isCve(query)
+    ? NVD+'?cveId='+encodeURIComponent(query.toUpperCase())
+    : NVD+'?keywordSearch='+encodeURIComponent(query)+'&resultsPerPage=10';
+  try{
+    var res=await fetch(url, {headers:{'Accept':'application/json'}});
+    if(res.status===403 || res.status===429){ setStatus('NVD recusou a consulta (limite de 5 requisições a cada 30 segundos sem chave de API). Aguarde 30 segundos e tente de novo.', true); return; }
+    if(!res.ok){ setStatus('O NVD respondeu com erro HTTP '+res.status+'. Tente de novo em instantes.', true); return; }
+    var data=await res.json();
+    var vulns=data.vulnerabilities||[];
+    if(!vulns.length){
+      setStatus(isCve(query)
+        ? 'Nenhuma CVE encontrada para '+query.toUpperCase()+'. Confira a grafia do ID (ex.: CVE-2026-142748) — pode ser um ID ainda não publicado no NVD.'
+        : 'Nenhum resultado para “'+query+'”. Tente outra palavra-chave, um nome de produto ou um ID de CVE.', true);
+      return;
+    }
+    setStatus('Encontrado(s) '+vulns.length+' resultado(s) no NVD para “'+query+'”.');
+    vulns.forEach(function(v){ if(v.cve) results.appendChild(renderCve(v.cve)); });
+  }catch(err){
+    setStatus('Não foi possível falar com o NVD (rede indisponível ou bloqueio). Verifique a conexão e tente de novo.', true);
+  }finally{ btn.disabled=false; }
+}
+var debounce=null;
+btn.addEventListener('click', function(){ lookup(input.value); });
+input.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); lookup(input.value); }});
+input.addEventListener('input', function(){
+  clearTimeout(debounce);
+  var v=input.value.trim();
+  if(isCve(v)){ lookup(v); return; }           /* ID completo: consulta imediata */
+  if(v.length<3) return;                        /* palavra-chave: só com 3+ letras */
+  debounce=setTimeout(function(){ lookup(v); }, 600);  /* debounce 600 ms */
+});
+clearBtn.addEventListener('click', function(){ input.value=''; results.textContent=''; setStatus(''); input.focus(); });
+document.querySelectorAll('[data-example]').forEach(function(b){
+  b.addEventListener('click', function(){ input.value=b.dataset.example; lookup(b.dataset.example); input.focus(); });
+});
+/* Deep link: ?cve=CVE-2026-142748 ou ?q=palavra */
+try{
+  var params=new URLSearchParams(window.location.search);
+  var preset=params.get('cve')||params.get('q');
+  if(preset){ input.value=preset; lookup(preset); document.getElementById('lookup').scrollIntoView(); }
+}catch(e){}
 })();
 </script>
 </body>

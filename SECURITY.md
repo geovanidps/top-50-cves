@@ -10,6 +10,14 @@ recentes de severidade Critical (CVSS 9.0–10.0).
 - **Sem dependências externas:** nenhum script, folha de estilo ou fonte de terceiros
   é carregado. Os únicos links externos são para o NVD (`nvd.nist.gov`), abertos
   em nova aba (`rel="noopener noreferrer"`).
+- **Consulta ao vivo (nova):** a seção “Consultar qualquer CVE” faz `fetch` direto
+  do navegador para a API pública do NVD
+  (`services.nvd.nist.gov/rest/json/cves/2.0`), sem chave de API, sem backend e
+  sem enviar dados a nenhum outro servidor. Nenhum dado digitado é armazenado:
+  a consulta vai só para o NVD e o resultado some ao recarregar a página.
+- **Sem injeção de HTML:** os resultados da API do NVD são montados com
+  `textContent` / `createElement`, nunca com `innerHTML` sobre dados vindos da
+  rede — o conteúdo de uma CVE não pode injetar script na página.
 - **Sem coleta de dados:** a página não usa cookies, analytics, rastreadores nem
   formulários. A busca e os filtros rodam 100% no navegador do visitante.
 - **Sem segredos:** o repositório não contém senhas, tokens, chaves de API,
