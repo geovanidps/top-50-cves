@@ -42,3 +42,11 @@ As vulnerabilidades listadas são dados públicos do NVD e da CISA. Elas descrev
 falhas em produtos de terceiros — este projeto apenas as agrega e resume.
 A correção indicada deve sempre ser confirmada no link oficial do NVD de cada
 CVE antes de ser aplicada em qualquer ambiente.
+
+
+## v4 (homologação)
+
+- O mapa mundial usa apenas dados públicos de país do fornecedor (sede/origem, aproximado). Não coleta localização do visitante.
+- "Adicionar CVE e domínio" salva apenas no navegador do visitante (localStorage). Nada é enviado a nenhum servidor. O visitante pode apagar a qualquer momento removendo os itens da lista.
+- A consulta ao vivo continua usando apenas a API pública do NVD (e a MITRE CVE API como fallback), sem chave.
+- **Dados ao vivo (opcional):** se o visitante colar a chave da API de contagem de hosts expostos, a página chama o endpoint de contagem de hosts (`host/count`, com `facets=country`) para a CVE pesquisada. A chave fica salva só no navegador do visitante (localStorage) e pode ser apagada no botão "Apagar chave"; nunca é enviada a nenhum outro servidor nem incluída no repositório. As contagens ao vivo são hosts expostos por país (geolocalização por IP), não vulnerabilidade confirmada — alguns hosts já podem estar corrigidos.

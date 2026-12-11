@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <meta name="description" content="Top 50 CVEs mais recentes, somente Critical (CVSS 9.0-10.0), e consulta ao vivo de qualquer CVE na base pública do NVD. Atualizado toda segunda-feira às 05h.">
 <title>Top 50 CVEs mais recentes — Critical (CVSS 9.0–10.0) + Consulta NVD</title>
 <style>
-:root{
+:root{color-scheme:light dark;
 --bg:#f6f7fb;--surface:rgba(255,255,255,.78);--surface-solid:#ffffff;--text:#0f172a;--muted:#475569;
 --border:rgba(15,23,42,.10);--accent:#b91c1c;--accent2:#7c3aed;--focus:#2563eb;
 --alert-bg:#fef3c7;--alert-border:#d97706;--chip:rgba(255,255,255,.16);
@@ -21,9 +22,8 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;color:var(--text);line-height:1.6;
-background:var(--bg) radial-gradient(900px 320px at 85% -5%,rgba(185,28,28,.14),transparent 60%),
-radial-gradient(700px 300px at 5% 0%,rgba(124,58,237,.12),transparent 60%)}
+html{background:var(--bg)}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;color:var(--text);line-height:1.6;background:var(--bg)}
 a{color:var(--focus)}
 .wrap{max-width:980px;margin:0 auto;padding:0 20px 56px}
 header{background:var(--grad);color:#fff;padding:44px 0 30px;border-radius:0 0 28px 28px;box-shadow:var(--shadow)}
@@ -68,7 +68,7 @@ nav.toc a:hover{background:rgba(255,255,255,.28);transform:translateY(-1px)}
 .skel{border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:12px 0;background:linear-gradient(90deg,var(--surface) 25%,var(--surface-solid) 50%,var(--surface) 75%);background-size:200% 100%;animation:shimmer 1.2s linear infinite;color:var(--muted)}
 @keyframes shimmer{to{background-position:-200% 0}}
 .error{background:#fef2f2;border:1px solid #fca5a5;color:#7f1d1d;border-radius:14px;padding:14px 16px;margin-top:14px}
-@media (prefers-color-scheme: dark){.error{background:#450a0a;border-color:#7f1d1d;color:#fecaca}}
+@media (prefers-color-scheme: dark){.error{background:#1e293b;border-color:#f87171;color:#fecaca}}
 .controls{background:var(--surface);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:var(--radius);padding:18px;display:grid;gap:12px;grid-template-columns:2fr 1fr 1fr 1fr;box-shadow:var(--shadow)}
 .controls label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px}
 .controls input,.controls select{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;background:var(--surface-solid);color:var(--text);font-size:15px}
@@ -90,9 +90,71 @@ input:focus,select:focus,summary:focus-visible,button:focus-visible,a:focus-visi
 section{margin-top:36px}
 section h2{font-size:23px;letter-spacing:-.01em}
 .near{background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin:12px 0;box-shadow:var(--shadow)}
-footer{border-top:1px solid var(--border);margin-top:44px;padding-top:22px;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--border);margin-top:44px;padding:22px;background:var(--surface-solid);border:1px solid var(--border);border-radius:18px;color:var(--text);font-size:15px;line-height:1.7}
+footer strong{color:var(--text)}
+footer a{color:var(--focus);font-weight:700;text-decoration:underline}
 @media (max-width:640px){.controls{grid-template-columns:1fr}.card dl{grid-template-columns:1fr}.card dd{margin-bottom:8px}header{border-radius:0 0 20px 20px}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:640px){.stat-grid{grid-template-columns:1fr}}
+.bar-row{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar-label{font-weight:600}
+.bar-track{background:var(--border);border-radius:999px;height:12px;overflow:hidden}
+.bar-fill{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;transition:width .4s ease}
+.bar-num{color:var(--muted);text-align:right}
+.map-wrap{display:grid;grid-template-columns:1.9fr 1fr;gap:16px;align-items:stretch}
+@media(max-width:760px){.map-wrap{grid-template-columns:1fr}}
+.map-box{background:#070b16;border:1px solid #1e293b;border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.map-mode{color:#f1f5f9;font-size:14px;margin:0 0 10px}
+.map-mode strong{color:#fca5a5}
+.map-source{color:#94a3b8;font-size:12.5px;margin:10px 0 0}
+.map-top{background:#0b1220;border:1px solid #1e293b;border-radius:18px;padding:16px;color:#f1f5f9}
+.map-top h3{margin:0 0 12px;font-size:16px;color:#fff}
+.map-top .hint{color:#94a3b8}
+.map-total{color:#e2e8f0;font-weight:700;margin:12px 0 6px}
+.top-row{display:grid;grid-template-columns:118px 1fr 52px;gap:8px;align-items:center;margin:9px 0;font-size:13.5px;cursor:pointer;background:none;border:0;color:#f1f5f9;text-align:left;padding:0;width:100%}
+.top-row:hover .top-name{text-decoration:underline}
+.top-name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-track{background:#1e293b;border-radius:999px;height:10px;overflow:hidden}
+.top-fill{display:block;height:100%;background:linear-gradient(90deg,#ff2d2d,#ff8c00);border-radius:999px}
+.top-num{color:#fca5a5;text-align:right;font-weight:800}
+.worldmap{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #1e293b}
+.worldmap .land{fill:#2b3a57;stroke:#070b16;stroke-width:1.2}
+.worldmap .graticule{stroke:rgba(148,163,184,.14);stroke-width:.7;fill:none}
+.worldmap .marker{cursor:pointer}
+.worldmap .marker .glow{fill:#ff2d2d;opacity:.28}
+.worldmap .marker .pulse{fill:none;stroke:#ff6b1a;stroke-width:2;opacity:.8;transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+.worldmap .marker .pin{stroke:#fff;stroke-width:2.5}
+.worldmap .pin-num{fill:#fff;font-size:15px;font-weight:800}
+.worldmap .leader{stroke:rgba(255,255,255,.85);stroke-width:1.4}
+.worldmap .pin-label rect{fill:#0b1220;stroke:#475569}
+.worldmap .pin-label text{fill:#f1f5f9;font-size:12.5px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0 4px;font-size:13.5px}
+.legend .sw{display:inline-block;width:15px;height:15px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.country-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.country-card{background:var(--surface-solid);border:1px solid var(--border);border-radius:14px;padding:13px 15px;cursor:pointer;box-shadow:var(--shadow);transition:transform .2s ease,border-color .2s ease}
+.country-card:hover,.country-card:focus-visible{transform:translateY(-2px);border-color:var(--accent)}
+.cc-head{display:flex;align-items:center;gap:8px}
+.cc-dot{width:13px;height:13px;border-radius:50%;flex:none}
+.cc-count{margin-left:auto;font-weight:800;color:var(--accent);white-space:nowrap}
+.cc-cves{font-size:12.5px;color:var(--muted);margin-top:8px;word-break:break-word}
+.live-box{background:#0b1220;border:1px solid #1e293b;border-radius:18px;padding:16px;color:#f1f5f9;margin-top:16px}
+.live-box h3{margin:0 0 6px;font-size:16px;color:#fff}
+.live-box p{color:#94a3b8;font-size:13.5px;margin:0 0 12px}
+.live-box .live-form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.live-box input{flex:1;min-width:220px;padding:11px 14px;border:1px solid #334155;border-radius:999px;background:#1e293b;color:#f1f5f9;font-size:15px}
+.live-box .live-status{color:#e2e8f0;font-size:13.5px;margin:12px 0 0;font-weight:600}
+.live-box a{color:#fca5a5}
+.worldmap .marker.selected .pin{stroke:#ffd166;stroke-width:4}
+.worldmap .marker.selected .glow{opacity:.55}
+.top-row.selected{background:#1e293b;border-radius:8px}
+.country-card.selected{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.my-list{list-style:none;padding:0}
+.my-list li{background:var(--surface-solid);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:8px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.my-list .remove{border:1px solid var(--border);background:transparent;color:var(--text);border-radius:999px;padding:6px 12px;cursor:pointer}
+#my-empty{color:var(--text);font-weight:600;background:var(--surface-solid);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
 </style>
 </head>
 <body>
@@ -105,7 +167,7 @@ footer{border-top:1px solid var(--border);margin-top:44px;padding-top:22px;color
 <span role="listitem">Próxima atualização: segunda-feira, 05h (America/Sao_Paulo)</span>
 <span role="listitem">Fontes: NVD &middot; CISA</span>
 </div>
-<nav class="toc" aria-label="Atalhos"><a href="#lookup">Consultar qualquer CVE</a><a href="#top50">Ver Top 50</a><a href="#near">Quase entraram</a></nav>
+<nav class="toc" aria-label="Atalhos"><a href="#lookup">Consultar qualquer CVE</a><a href="#top50">Ver Top 50</a><a href="#stats">Estatísticas</a><a href="#map">Mapa mundial</a><a href="#add-cve">Adicionar CVE</a><a href="#near">Quase entraram</a></nav>
 </div></header>
 <main class="wrap">
 <div class="stats" role="list" aria-label="Estatísticas">
@@ -123,6 +185,18 @@ footer{border-top:1px solid var(--border);margin-top:44px;padding-top:22px;color
 <li><strong>CVE-2026-147577 — Fortinet FortiManager / FortiAnalyzer</strong> (9,8): exploração em campo confirmada pela Fortinet. Corrigir para 8.0.3 ou 7.6.9.</li>
 </ul>
 </div>
+
+<section class="panel" id="stats" aria-labelledby="stats-h">
+<h2 id="stats-h">Estatísticas do Top 50</h2>
+<p class="hint">Resumo do Top 50 de 9–10 dez 2026. As barras são CSS puro, sem bibliotecas externas.</p>
+<div class="stat-grid">
+<div><h3>Por CVSS</h3><div class="bar-row"><span class="bar-label">10.0</span><span class="bar-track"><span class="bar-fill" style="width:6%"></span></span><span class="bar-num">3 (6%)</span></div><div class="bar-row"><span class="bar-label">9.9</span><span class="bar-track"><span class="bar-fill" style="width:14%"></span></span><span class="bar-num">7 (14%)</span></div><div class="bar-row"><span class="bar-label">9.8</span><span class="bar-track"><span class="bar-fill" style="width:50%"></span></span><span class="bar-num">25 (50%)</span></div><div class="bar-row"><span class="bar-label">9.6</span><span class="bar-track"><span class="bar-fill" style="width:2%"></span></span><span class="bar-num">1 (2%)</span></div><div class="bar-row"><span class="bar-label">9.5</span><span class="bar-track"><span class="bar-fill" style="width:4%"></span></span><span class="bar-num">2 (4%)</span></div><div class="bar-row"><span class="bar-label">9.3</span><span class="bar-track"><span class="bar-fill" style="width:4%"></span></span><span class="bar-num">2 (4%)</span></div><div class="bar-row"><span class="bar-label">9.2</span><span class="bar-track"><span class="bar-fill" style="width:8%"></span></span><span class="bar-num">4 (8%)</span></div><div class="bar-row"><span class="bar-label">9.1</span><span class="bar-track"><span class="bar-fill" style="width:8%"></span></span><span class="bar-num">4 (8%)</span></div><div class="bar-row"><span class="bar-label">9.0</span><span class="bar-track"><span class="bar-fill" style="width:4%"></span></span><span class="bar-num">2 (4%)</span></div></div>
+<div><h3>Por data</h3><div class="bar-row"><span class="bar-label">2026-12-10</span><span class="bar-track"><span class="bar-fill" style="width:42%"></span></span><span class="bar-num">21 (42%)</span></div><div class="bar-row"><span class="bar-label">2026-12-09</span><span class="bar-track"><span class="bar-fill" style="width:58%"></span></span><span class="bar-num">29 (58%)</span></div></div>
+<div><h3>Por tipo de produto</h3><div class="bar-row"><span class="bar-label">Software / biblioteca</span><span class="bar-track"><span class="bar-fill" style="width:42%"></span></span><span class="bar-num">21 (42%)</span></div><div class="bar-row"><span class="bar-label">Infraestrutura corporativa</span><span class="bar-track"><span class="bar-fill" style="width:18%"></span></span><span class="bar-num">9 (18%)</span></div><div class="bar-row"><span class="bar-label">Rede / IoT / hardware</span><span class="bar-track"><span class="bar-fill" style="width:16%"></span></span><span class="bar-num">8 (16%)</span></div><div class="bar-row"><span class="bar-label">Plugin WordPress</span><span class="bar-track"><span class="bar-fill" style="width:16%"></span></span><span class="bar-num">8 (16%)</span></div><div class="bar-row"><span class="bar-label">Extensão Joomla</span><span class="bar-track"><span class="bar-fill" style="width:8%"></span></span><span class="bar-num">4 (8%)</span></div></div>
+<div><h3>Por CWE (top)</h3><div class="bar-row"><span class="bar-label">CWE-434</span><span class="bar-track"><span class="bar-fill" style="width:14%"></span></span><span class="bar-num">7 (14%)</span></div><div class="bar-row"><span class="bar-label">CWE-94</span><span class="bar-track"><span class="bar-fill" style="width:10%"></span></span><span class="bar-num">5 (10%)</span></div><div class="bar-row"><span class="bar-label">CWE-22</span><span class="bar-track"><span class="bar-fill" style="width:8%"></span></span><span class="bar-num">4 (8%)</span></div><div class="bar-row"><span class="bar-label">CWE-89</span><span class="bar-track"><span class="bar-fill" style="width:6%"></span></span><span class="bar-num">3 (6%)</span></div><div class="bar-row"><span class="bar-label">CWE-77</span><span class="bar-track"><span class="bar-fill" style="width:4%"></span></span><span class="bar-num">2 (4%)</span></div><div class="bar-row"><span class="bar-label">CWE-119</span><span class="bar-track"><span class="bar-fill" style="width:4%"></span></span><span class="bar-num">2 (4%)</span></div><div class="bar-row"><span class="bar-label">CWE-345</span><span class="bar-track"><span class="bar-fill" style="width:4%"></span></span><span class="bar-num">2 (4%)</span></div><div class="bar-row"><span class="bar-label">CWE-287</span><span class="bar-track"><span class="bar-fill" style="width:4%"></span></span><span class="bar-num">2 (4%)</span></div></div>
+</div>
+<p><strong>Exploração:</strong> 2 com exploração confirmada (F5 BIG-IP e Fortinet FortiManager) · 5 com exploit público divulgado na descrição do NVD.</p>
+</section>
 <section class="panel" id="lookup" aria-labelledby="lookup-h">
 <h2 id="lookup-h">Consultar qualquer CVE</h2>
 <p class="hint">Digite um ID de CVE (ex.: <code>CVE-2026-142748</code>) ou uma palavra-chave / produto (ex.: <code>Fortinet</code>). A consulta vai direto do seu navegador para a API pública do NVD — sem backend, sem login e sem chave.</p>
@@ -141,6 +215,48 @@ footer{border-top:1px solid var(--border);margin-top:44px;padding-top:22px;color
 <p class="rate-note" id="lookup-note">Limite do NVD sem chave de API: <strong>5 consultas a cada 30 segundos</strong>. A busca por palavra-chave espera 250 ms após você parar de digitar; um ID completo é consultado na hora. Os resultados vêm do NVD em tempo real e podem incluir CVEs fora do Top 50.</p>
 <p class="status" id="lookup-status" role="status" aria-live="polite"></p>
 <div id="lookup-results" aria-live="polite"></div>
+</section>
+
+<section class="panel" id="map" aria-labelledby="map-h">
+<h2 id="map-h">Mapa mundial das CVEs</h2>
+<p class="hint"><strong>Estimativa:</strong> o mapa mostra o país de origem / sede do fornecedor do produto afetado (aproximado), com a quantidade de CVEs por país. Não são locais de ataque, nem contagem de hosts ao vivo. Ao pesquisar uma CVE, o mapa atualiza para ela.</p>
+<div class="map-wrap">
+<div class="map-box">
+<div class="map-mode" id="map-mode" aria-live="polite"><strong>Top 50 — todas as CVEs</strong> · 33 CVEs com país identificado · estimativa por origem do fornecedor</div>
+
+<svg viewBox="0 0 1000 520" role="img" aria-label="Mapa mundial, com marcadores por país" class="worldmap">
+<defs><radialGradient id="ocean" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#101a30"/><stop offset="1" stop-color="#070b16"/></radialGradient></defs>
+<rect width="1000" height="520" fill="url(#ocean)"/>
+<g><line class="graticule" x1="83.3" y1="0" x2="83.3" y2="520"/><line class="graticule" x1="166.7" y1="0" x2="166.7" y2="520"/><line class="graticule" x1="250.0" y1="0" x2="250.0" y2="520"/><line class="graticule" x1="333.3" y1="0" x2="333.3" y2="520"/><line class="graticule" x1="416.7" y1="0" x2="416.7" y2="520"/><line class="graticule" x1="500.0" y1="0" x2="500.0" y2="520"/><line class="graticule" x1="583.3" y1="0" x2="583.3" y2="520"/><line class="graticule" x1="666.7" y1="0" x2="666.7" y2="520"/><line class="graticule" x1="750.0" y1="0" x2="750.0" y2="520"/><line class="graticule" x1="833.3" y1="0" x2="833.3" y2="520"/><line class="graticule" x1="916.7" y1="0" x2="916.7" y2="520"/><line class="graticule" x1="1000.0" y1="0" x2="1000.0" y2="520"/><line class="graticule" x1="0" y1="433.3" x2="1000" y2="433.3"/><line class="graticule" x1="0" y1="346.7" x2="1000" y2="346.7"/><line class="graticule" x1="0" y1="260.0" x2="1000" y2="260.0"/><line class="graticule" x1="0" y1="173.3" x2="1000" y2="173.3"/><line class="graticule" x1="0" y1="86.7" x2="1000" y2="86.7"/></g>
+<g><path class="land" d="M33.3 69.3 L41.7 86.7 L61.1 92.4 L77.8 86.7 L111.1 86.7 L125.0 92.4 L138.9 104.0 L152.8 118.4 L155.6 138.7 L166.7 161.8 L183.3 176.2 L194.4 190.7 L208.3 202.2 L230.6 213.8 L238.9 210.9 L250.0 219.6 L261.1 225.3 L269.4 234.0 L280.6 234.0 L275.0 222.4 L266.7 213.8 L258.3 199.3 L250.0 199.3 L247.2 205.1 L233.3 205.1 L230.6 184.9 L241.7 173.3 L252.8 173.3 L266.7 173.3 L275.0 184.9 L277.8 167.6 L288.9 158.9 L294.4 144.4 L305.6 138.7 L311.1 130.0 L319.4 132.9 L333.3 124.2 L347.2 124.2 L352.8 115.6 L333.3 101.1 L319.4 92.4 L311.1 92.4 L300.0 80.9 L283.3 80.9 L263.9 69.3 L244.4 69.3 L236.1 60.7 L194.4 63.6 L152.8 57.8 L111.1 57.8 L69.4 54.9 L41.7 63.6 Z"><title>América do Norte</title></path><path class="land" d="M338.9 75.1 L355.6 86.7 L380.6 86.7 L388.9 75.1 L411.1 63.6 L430.6 57.8 L444.4 46.2 L430.6 40.4 L402.8 37.6 L361.1 40.4 L338.9 46.2 L333.3 57.8 Z"><title>Groenlândia</title></path><path class="land" d="M280.6 234.0 L286.1 248.4 L277.8 268.7 L275.0 277.3 L286.1 294.7 L300.0 312.0 L305.6 326.4 L305.6 346.7 L300.0 366.9 L297.2 387.1 L294.4 404.4 L305.6 416.0 L316.7 418.9 L311.1 404.4 L319.4 390.0 L327.8 375.6 L338.9 361.1 L355.6 352.4 L366.7 340.9 L386.1 326.4 L402.8 286.0 L402.8 277.3 L388.9 268.7 L377.8 265.8 L361.1 260.0 L352.8 248.4 L338.9 242.7 L327.8 234.0 L311.1 228.2 L300.0 225.3 L288.9 231.1 Z"><title>América do Sul</title></path><path class="land" d="M452.8 216.7 L452.8 199.3 L458.3 182.0 L472.2 170.4 L486.1 158.9 L500.0 156.0 L527.8 153.1 L530.6 161.8 L552.8 167.6 L569.4 167.6 L588.9 170.4 L594.4 179.1 L597.2 193.6 L602.8 208.0 L608.3 216.7 L619.4 225.3 L633.3 228.2 L641.7 231.1 L627.8 245.6 L613.9 260.0 L611.1 274.4 L611.1 288.9 L600.0 312.0 L591.7 335.1 L577.8 355.3 L555.6 361.1 L547.2 352.4 L541.7 338.0 L536.1 312.0 L533.3 288.9 L525.0 262.9 L525.0 248.4 L477.8 245.6 L463.9 236.9 L452.8 216.7 Z"><title>África</title></path><path class="land" d="M472.2 156.0 L475.0 135.8 L494.4 132.9 L497.2 127.1 L488.9 121.3 L494.4 115.6 L500.0 112.7 L508.3 106.9 L519.4 104.0 L522.2 95.3 L527.8 89.6 L513.9 86.7 L513.9 80.9 L527.8 75.1 L538.9 66.4 L550.0 60.7 L569.4 54.9 L583.3 57.8 L597.2 63.6 L611.1 63.6 L625.0 63.6 L652.8 63.6 L666.7 60.7 L688.9 49.1 L708.3 49.1 L722.2 49.1 L750.0 43.3 L777.8 37.6 L805.6 46.2 L833.3 49.1 L861.1 52.0 L888.9 52.0 L916.7 57.8 L944.4 60.7 L972.2 66.4 L994.4 72.2 L994.4 80.9 L972.2 86.7 L950.0 98.2 L938.9 109.8 L933.3 115.6 L916.7 89.6 L894.4 104.0 L894.4 115.6 L888.9 130.0 L875.0 135.8 L861.1 138.7 L852.8 144.4 L850.0 150.2 L838.9 150.2 L833.3 161.8 L838.9 173.3 L833.3 179.1 L827.8 187.8 L805.6 202.2 L800.0 208.0 L794.4 231.1 L791.7 234.0 L786.1 239.8 L777.8 242.7 L772.2 231.1 L769.4 213.8 L761.1 210.9 L755.6 199.3 L747.2 196.4 L738.9 202.2 L722.2 213.8 L713.9 236.9 L711.1 231.1 L702.8 213.8 L700.0 202.2 L688.9 193.6 L683.3 187.8 L672.2 187.8 L661.1 184.9 L655.6 182.0 L644.4 179.1 L638.9 176.2 L633.3 173.3 L622.2 176.2 L611.1 170.4 L608.3 173.3 L600.0 156.0 L594.4 156.0 L583.3 156.0 L572.2 150.2 L563.9 156.0 L561.1 153.1 L552.8 144.4 L550.0 144.4 L541.7 150.2 L533.3 132.9 L522.2 132.9 L508.3 135.8 L500.0 144.4 L494.4 153.1 L483.3 156.0 L475.0 153.1 Z"><title>Eurásia</title></path><path class="land" d="M486.1 115.6 L491.7 106.9 L486.1 98.2 L491.7 92.4 L497.2 95.3 L500.0 106.9 L502.8 112.7 L494.4 115.6 Z"><title>Reino Unido</title></path><path class="land" d="M472.2 109.8 L477.8 101.1 L483.3 101.1 L483.3 109.8 L477.8 112.7 Z"><title>Irlanda</title></path><path class="land" d="M861.1 170.4 L866.7 164.7 L875.0 161.8 L880.6 158.9 L886.1 153.1 L891.7 147.3 L891.7 138.7 L897.2 132.9 L894.4 132.9 L888.9 144.4 L880.6 153.1 L872.2 161.8 L863.9 167.6 Z"><title>Japão</title></path><path class="land" d="M833.3 196.4 L836.1 193.6 L836.1 187.8 L833.3 187.8 Z"><title>Taiwan</title></path><path class="land" d="M622.2 306.2 L630.6 303.3 L638.9 306.2 L636.1 317.8 L625.0 332.2 L619.4 323.6 Z"><title>Madagascar</title></path><path class="land" d="M813.9 323.6 L816.7 346.7 L819.4 361.1 L827.8 361.1 L844.4 355.3 L858.3 352.4 L866.7 352.4 L875.0 361.1 L883.3 361.1 L888.9 369.8 L902.8 369.8 L916.7 366.9 L925.0 352.4 L925.0 338.0 L916.7 326.4 L905.6 314.9 L894.4 303.3 L894.4 291.8 L880.6 294.7 L875.0 303.3 L866.7 294.7 L861.1 297.6 L850.0 300.4 L838.9 309.1 L827.8 317.8 Z"><title>Austrália</title></path><path class="land" d="M963.9 390.0 L972.2 384.2 L983.3 378.4 L988.9 369.8 L983.3 366.9 L977.8 378.4 L966.7 387.1 Z"><title>Nova Zelândia</title></path><path class="land" d="M802.8 257.1 L808.3 251.3 L813.9 248.4 L825.0 242.7 L830.6 257.1 L825.0 265.8 L816.7 268.7 L805.6 265.8 Z"><title>Bornéu</title></path><path class="land" d="M763.9 245.6 L772.2 251.3 L780.6 260.0 L788.9 268.7 L794.4 277.3 L786.1 271.6 L777.8 260.0 Z"><title>Sumatra</title></path><path class="land" d="M791.7 277.3 L805.6 280.2 L816.7 283.1 L816.7 280.2 L800.0 277.3 Z"><title>Java</title></path><path class="land" d="M863.9 262.9 L877.8 265.8 L891.7 268.7 L905.6 277.3 L916.7 283.1 L908.3 286.0 L894.4 283.1 L880.6 277.3 L866.7 271.6 Z"><title>Nova Guiné</title></path></g>
+<g id="map-markers"></g>
+</svg>
+<div class="map-source" id="map-source">Fonte: origem/sede do fornecedor (aproximado). Não são contagens de hosts expostos.</div>
+</div>
+<aside class="map-top" aria-label="Países com mais CVEs">
+<h3 id="map-top-title">Top países — Top 50</h3>
+<div id="map-top-list"></div>
+<p class="map-total" id="map-total"></p>
+<p class="hint">Clique num país (mapa ou lista) para filtrar o Top 50 por ele.</p>
+<button class="chip" id="map-reset" type="button">Voltar ao Top 50</button>
+</aside>
+</div>
+<div class="live-box" id="live-box">
+<h3>Dados ao vivo (opcional)</h3>
+<p>Com a sua chave da API de contagem de hosts expostos, ao pesquisar uma CVE o mapa mostra as contagens reais de hosts expostos por país. Sem chave, o mapa mostra a estimativa por origem do fornecedor. A chave fica salva só neste navegador e pode ser apagada a qualquer momento.</p>
+<div class="live-form">
+<label class="sr-only" for="live-key">Chave da API de hosts expostos</label>
+<input id="live-key" type="password" placeholder="Chave da API de hosts expostos" autocomplete="off" spellcheck="false">
+<button class="btn" id="live-save" type="button">Salvar chave</button>
+<button class="chip" id="live-clear" type="button">Apagar chave</button>
+<button class="chip" id="live-run" type="button">Buscar ao vivo</button>
+</div>
+<p class="live-status" id="live-status" role="status" aria-live="polite">Sem chave salva neste navegador.</p>
+</div>
+<div class="legend" aria-label="Legenda do mapa"><strong>Calor por quantidade:</strong> <span><i class="sw" style="background:#ff2d2d"></i>mais</span><span><i class="sw" style="background:#ff4d00"></i>&nbsp;</span><span><i class="sw" style="background:#ff6b1a"></i>&nbsp;</span><span><i class="sw" style="background:#ff8c00"></i>&nbsp;</span><span><i class="sw" style="background:#ffb020"></i>&nbsp;</span><span><i class="sw" style="background:#ffd166"></i>menos</span><span><i class="sw" style="background:#2b3a57;border:1px solid #475569"></i>sem CVEs no Top 50</span></div>
+<div class="country-cards"><div class="country-card" data-country="Não identificado" tabindex="0" role="button" aria-label="Filtrar Top 50 por Não identificado"><div class="cc-head"><span class="cc-dot" style="background:#94a3b8"></span><strong>Não identificado</strong><span class="cc-count">17 CVE(s)</span></div><div class="cc-cves">CVE-2026-116625, CVE-2026-136772, CVE-2026-149213, CVE-2026-142540, CVE-2026-131840, CVE-2026-141215, CVE-2026-118044, CVE-2026-84454, CVE-2026-147484, CVE-2026-128839, CVE-2026-77402, CVE-2026-149132, CVE-2026-146629, CVE-2026-144061, CVE-2026-135499, CVE-2026-126674, CVE-2026-77509</div></div><div class="country-card" data-country="Estados Unidos" tabindex="0" role="button" aria-label="Filtrar Top 50 por Estados Unidos"><div class="cc-head"><span class="cc-dot" style="background:#ff2d2d"></span><strong>Estados Unidos</strong><span class="cc-count">10 CVE(s)</span></div><div class="cc-cves">CVE-2026-86329, CVE-2026-149137, CVE-2026-147792, CVE-2026-147791, CVE-2026-147665, CVE-2026-147660, CVE-2026-147577, CVE-2026-145717, CVE-2026-142383, CVE-2026-133995</div></div><div class="country-card" data-country="Alemanha" tabindex="0" role="button" aria-label="Filtrar Top 50 por Alemanha"><div class="cc-head"><span class="cc-dot" style="background:#ff4d00"></span><strong>Alemanha</strong><span class="cc-count">6 CVE(s)</span></div><div class="cc-cves">CVE-2026-94303, CVE-2026-94302, CVE-2026-142369, CVE-2026-137800, CVE-2026-147482, CVE-2026-147650</div></div><div class="country-card" data-country="Taiwan" tabindex="0" role="button" aria-label="Filtrar Top 50 por Taiwan"><div class="cc-head"><span class="cc-dot" style="background:#ff6b1a"></span><strong>Taiwan</strong><span class="cc-count">4 CVE(s)</span></div><div class="cc-cves">CVE-2026-148955, CVE-2026-148952, CVE-2026-148954, CVE-2026-148486</div></div><div class="country-card" data-country="Austrália" tabindex="0" role="button" aria-label="Filtrar Top 50 por Austrália"><div class="cc-head"><span class="cc-dot" style="background:#ff8c00"></span><strong>Austrália</strong><span class="cc-count">3 CVE(s)</span></div><div class="cc-cves">CVE-2026-94182, CVE-2026-85099, CVE-2026-6894</div></div><div class="country-card" data-country="França" tabindex="0" role="button" aria-label="Filtrar Top 50 por França"><div class="cc-head"><span class="cc-dot" style="background:#ffb020"></span><strong>França</strong><span class="cc-count">2 CVE(s)</span></div><div class="cc-cves">CVE-2026-130636, CVE-2026-104071</div></div><div class="country-card" data-country="Itália" tabindex="0" role="button" aria-label="Filtrar Top 50 por Itália"><div class="cc-head"><span class="cc-dot" style="background:#ffb020"></span><strong>Itália</strong><span class="cc-count">2 CVE(s)</span></div><div class="cc-cves">CVE-2026-141957, CVE-2026-141960</div></div><div class="country-card" data-country="Turquia" tabindex="0" role="button" aria-label="Filtrar Top 50 por Turquia"><div class="cc-head"><span class="cc-dot" style="background:#ffd166"></span><strong>Turquia</strong><span class="cc-count">1 CVE(s)</span></div><div class="cc-cves">CVE-2026-129842</div></div><div class="country-card" data-country="Reino Unido" tabindex="0" role="button" aria-label="Filtrar Top 50 por Reino Unido"><div class="cc-head"><span class="cc-dot" style="background:#ffd166"></span><strong>Reino Unido</strong><span class="cc-count">1 CVE(s)</span></div><div class="cc-cves">CVE-2026-10728</div></div><div class="country-card" data-country="Irlanda" tabindex="0" role="button" aria-label="Filtrar Top 50 por Irlanda"><div class="cc-head"><span class="cc-dot" style="background:#ffd166"></span><strong>Irlanda</strong><span class="cc-count">1 CVE(s)</span></div><div class="cc-cves">CVE-2026-83824</div></div><div class="country-card" data-country="Eslováquia" tabindex="0" role="button" aria-label="Filtrar Top 50 por Eslováquia"><div class="cc-head"><span class="cc-dot" style="background:#ffd166"></span><strong>Eslováquia</strong><span class="cc-count">1 CVE(s)</span></div><div class="cc-cves">CVE-2026-144060</div></div><div class="country-card" data-country="Brasil" tabindex="0" role="button" aria-label="Filtrar Top 50 por Brasil"><div class="cc-head"><span class="cc-dot" style="background:#ffd166"></span><strong>Brasil</strong><span class="cc-count">1 CVE(s)</span></div><div class="cc-cves">CVE-2026-83804</div></div><div class="country-card" data-country="Índia" tabindex="0" role="button" aria-label="Filtrar Top 50 por Índia"><div class="cc-head"><span class="cc-dot" style="background:#ffd166"></span><strong>Índia</strong><span class="cc-count">1 CVE(s)</span></div><div class="cc-cves">CVE-2026-140900</div></div></div>
+<p><strong>Sem país identificado:</strong> CVE-2026-116625, CVE-2026-136772, CVE-2026-149213, CVE-2026-142540, CVE-2026-131840, CVE-2026-141215, CVE-2026-118044, CVE-2026-84454, CVE-2026-147484, CVE-2026-128839, CVE-2026-77402, CVE-2026-149132, CVE-2026-146629, CVE-2026-144061, CVE-2026-135499, CVE-2026-126674, CVE-2026-77509.</p>
+<div id="my-map-note" aria-live="polite"></div>
 </section>
 <section id="top50" aria-labelledby="top50-h">
 <h2 id="top50-h">Top 50 — Critical</h2>
@@ -1061,6 +1177,22 @@ footer{border-top:1px solid var(--border);margin-top:44px;padding-top:22px;color
 <div class="near"><strong>CVE-2026-145693 — Microsoft Exchange</strong> (CVSS 9,3, 7 dez 2026): no CISA KEV. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145693" target="_blank" rel="noopener noreferrer">Ver no NVD &rarr;</a></div>
 <p>Dica: cole qualquer um desses IDs na consulta acima para ver o registro completo e atualizado no NVD.</p>
 </section>
+
+<section class="panel" id="add-cve" aria-labelledby="add-h">
+<h2 id="add-h">Adicionar CVE e domínio</h2>
+<p class="hint">Adicione uma CVE que você quer monitorar junto com o domínio da empresa ou a tecnologia vulnerável. Exemplo: <code>CVE-2026-142748</code> + <code>example.com / Fortinet</code>. Os dados ficam <strong>salvos só neste navegador</strong> (localStorage), sem backend e sem envio a nenhum servidor.</p>
+<form id="add-form" class="lookup-form" onsubmit="return false">
+<label class="sr-only" for="add-cve-id">ID da CVE</label>
+<input id="add-cve-id" type="text" placeholder="CVE-2026-142748" autocomplete="off" spellcheck="false">
+<label class="sr-only" for="add-domain">Domínio / empresa / tecnologia</label>
+<input id="add-domain" type="text" placeholder="example.com / Fortinet" autocomplete="off">
+<button class="btn" id="add-btn" type="button">Adicionar</button>
+</form>
+<p class="status" id="add-status" role="status" aria-live="polite"></p>
+<h3>Minhas CVEs monitoradas</h3>
+<ul id="my-list" class="my-list"></ul>
+<p class="hint" id="my-empty">Nenhuma CVE adicionada ainda neste navegador.</p>
+</section>
 </main>
 <footer><div class="wrap">
 <p><strong>Fontes:</strong> NVD (National Vulnerability Database) e CISA KEV, com advisories dos fornecedores. Os scores misturam CVSS v3.1 e v4.0; o valor exibido é o maior entre as métricas do NVD. Confira a versão exata do patch no link NVD de cada CVE antes de aplicar.</p>
@@ -1081,6 +1213,7 @@ function apply(){
     var ok=c.dataset.search.indexOf(t)!==-1;
     if(s && parseFloat(c.dataset.score)<s) ok=false;
     if(d && c.dataset.date!==d) ok=false;
+    if(typeof selectedCountry!=='undefined' && selectedCountry && typeof COUNTRY_OF!=='undefined' && COUNTRY_OF){ var _id=c.querySelector('.cve-id'); if(_id && COUNTRY_OF[_id.textContent.trim()]!==selectedCountry) ok=false; }
     c.style.display=ok?'':'none'; if(ok) shown++;
   });
   count.textContent='Mostrando '+shown+' de 50 CVEs.';
@@ -1248,7 +1381,7 @@ async function lookup(query){
   if(isCve(query)){
     var local=localById(query);
     if(local){
-      results.textContent=''; results.appendChild(renderLocal(local));
+      results.textContent=''; results.appendChild(renderLocal(local)); updateMapForCve(local.cve, local.prod);
       setStatus('Encontrada no Top 50 — resposta instantânea, sem consulta à API.');
       return;
     }
@@ -1257,7 +1390,7 @@ async function lookup(query){
     var locals=localByKeyword(query);
     if(locals.length){
       results.textContent='';
-      locals.forEach(function(e){ results.appendChild(renderLocal(e)); });
+      locals.forEach(function(e){ results.appendChild(renderLocal(e)); }); updateMapFromTop50List(locals);
       setStatus('Encontrado(s) '+locals.length+' resultado(s) no Top 50 — resposta instantânea, sem consulta à API.');
       return;
     }
@@ -1267,7 +1400,7 @@ async function lookup(query){
   cached=cacheGet(key);
   if(cached){
     results.textContent='';
-    (cached.vulns||[]).forEach(function(v){ if(v.cve) results.appendChild(renderCve(v.cve, 'em cache')); });
+    (cached.vulns||[]).forEach(function(v){ if(v.cve) results.appendChild(renderCve(v.cve, 'em cache')); }); updateMapFromVulns(cached.vulns);
     setStatus('Resultado em cache — resposta instantânea. Dados do NVD de até 24h atrás.');
     return;
   }
@@ -1278,7 +1411,7 @@ async function lookup(query){
     if(isCve(query)){
       var raced=await firstValidId(query, signal);
       results.textContent='';
-      raced.vulns.forEach(function(v){ if(v.cve) results.appendChild(renderCve(v.cve, raced.src==='MITRE'?'via MITRE · fallback':null)); });
+      raced.vulns.forEach(function(v){ if(v.cve) results.appendChild(renderCve(v.cve, raced.src==='MITRE'?'via MITRE · fallback':null)); }); updateMapFromVulns(raced.vulns);
       cacheSet(key, {vulns: raced.vulns});
       setStatus(raced.src==='MITRE'
         ? 'Encontrada via MITRE CVE API (fallback — o NVD demorou ou não respondeu). Dados conferidos no NVD pelo link abaixo.'
@@ -1297,7 +1430,7 @@ async function lookup(query){
       }
       results.textContent='';
       setStatus('Encontrado(s) '+vulns.length+' resultado(s) no NVD para “'+query+'”.');
-      vulns.forEach(function(v){ if(v.cve) results.appendChild(renderCve(v.cve)); });
+      vulns.forEach(function(v){ if(v.cve) results.appendChild(renderCve(v.cve)); }); updateMapFromVulns(vulns);
       cacheSet(key, {vulns: vulns});
     }
   }catch(err){
@@ -1317,7 +1450,7 @@ input.addEventListener('input', function(){
   if(v.length<3) return;                        /* palavra-chave: só com 3+ letras */
   debounce=setTimeout(function(){ lookup(v); }, 250);  /* debounce 250 ms */
 });
-clearBtn.addEventListener('click', function(){ if(currentAbort) currentAbort.abort(); input.value=''; results.textContent=''; setStatus(''); input.focus(); });
+clearBtn.addEventListener('click', function(){ if(currentAbort) currentAbort.abort(); input.value=''; results.textContent=''; setStatus(''); input.focus(); resetMap(); });
 document.querySelectorAll('[data-example]').forEach(function(b){
   b.addEventListener('click', function(){ input.value=b.dataset.example; lookup(b.dataset.example); input.focus(); });
 });
@@ -1328,6 +1461,261 @@ try{
   var preset=params.get('cve')||params.get('q');
   if(preset){ input.value=preset; lookup(preset); document.getElementById('lookup').scrollIntoView(); }
 }catch(e){}
+
+/* ---------- World map: filter Top 50 by country (click a country list item) ---------- */
+var COUNTRY_OF = {"CVE-2026-148955": "Taiwan", "CVE-2026-148952": "Taiwan", "CVE-2026-94303": "Alemanha", "CVE-2026-94302": "Alemanha", "CVE-2026-130636": "França", "CVE-2026-129842": "Turquia", "CVE-2026-116625": "Não identificado", "CVE-2026-141957": "Itália", "CVE-2026-136772": "Não identificado", "CVE-2026-94182": "Austrália", "CVE-2026-141960": "Itália", "CVE-2026-85099": "Austrália", "CVE-2026-149213": "Não identificado", "CVE-2026-142369": "Alemanha", "CVE-2026-137800": "Alemanha", "CVE-2026-148954": "Taiwan", "CVE-2026-142540": "Não identificado", "CVE-2026-131840": "Não identificado", "CVE-2026-10728": "Reino Unido", "CVE-2026-6894": "Austrália", "CVE-2026-141215": "Não identificado", "CVE-2026-147482": "Alemanha", "CVE-2026-118044": "Não identificado", "CVE-2026-84454": "Não identificado", "CVE-2026-83824": "Irlanda", "CVE-2026-147650": "Alemanha", "CVE-2026-147484": "Não identificado", "CVE-2026-144060": "Eslováquia", "CVE-2026-128839": "Não identificado", "CVE-2026-86329": "Estados Unidos", "CVE-2026-83804": "Brasil", "CVE-2026-77402": "Não identificado", "CVE-2026-149137": "Estados Unidos", "CVE-2026-149132": "Não identificado", "CVE-2026-148486": "Taiwan", "CVE-2026-147792": "Estados Unidos", "CVE-2026-147791": "Estados Unidos", "CVE-2026-147665": "Estados Unidos", "CVE-2026-147660": "Estados Unidos", "CVE-2026-147577": "Estados Unidos", "CVE-2026-146629": "Não identificado", "CVE-2026-145717": "Estados Unidos", "CVE-2026-144061": "Não identificado", "CVE-2026-142383": "Estados Unidos", "CVE-2026-140900": "Índia", "CVE-2026-135499": "Não identificado", "CVE-2026-133995": "Estados Unidos", "CVE-2026-126674": "Não identificado", "CVE-2026-104071": "França", "CVE-2026-77509": "Não identificado"};
+var VENDOR_COUNTRY = {"fortinet":"Estados Unidos","f5":"Estados Unidos","d-link":"Taiwan","dlink":"Taiwan","janitza":"Alemanha","papercut":"Austrália","red hat":"Estados Unidos","redhat":"Estados Unidos","hcl":"Índia","lenze":"Alemanha","abus":"Alemanha","froxlor":"Alemanha","bitcrowd":"Alemanha","mbed":"Reino Unido","ixp":"Irlanda","pdfcrowd":"Eslováquia","magnus":"Brasil","spip":"França","infocob":"França","arec":"Taiwan","lm studio":"Estados Unidos","openl":"Estados Unidos","hickory":"Estados Unidos"};
+function inferCountry(text){
+  var t=(text||'').toLowerCase();
+  for(var k in VENDOR_COUNTRY){ if(t.indexOf(k)!==-1) return VENDOR_COUNTRY[k]; }
+  return 'Não identificado';
+}
+var selectedCountry=null;
+function highlightCountry(c){
+  Array.prototype.slice.call(document.querySelectorAll('.worldmap .marker')).forEach(function(m){ m.classList.toggle('selected', m.getAttribute('data-country')===c); });
+  Array.prototype.slice.call(document.querySelectorAll('.country-card')).forEach(function(card){ card.classList.toggle('selected', card.getAttribute('data-country')===c); });
+  Array.prototype.slice.call(document.querySelectorAll('.top-row')).forEach(function(r){ r.classList.toggle('selected', r.querySelector('.top-name') && r.querySelector('.top-name').textContent===c); });
+}
+function filterByCountry(c){
+  selectedCountry=c;
+  var fd2=document.getElementById('fdate'); if(fd2) fd2.value='';
+  var q2=document.getElementById('q'); if(q2) q2.value='';
+  if(typeof apply==='function') apply();
+  highlightCountry(c);
+  var cnt=document.getElementById('count'); if(cnt) cnt.textContent='Filtrado por país: '+c+' — mostrando as CVEs desse país. Use “Voltar ao Top 50” no mapa para ver todas.';
+  document.getElementById('top50').scrollIntoView();
+}
+function clearCountryFilter(){
+  selectedCountry=null;
+  if(typeof apply==='function') apply();
+  resetMap();
+  var note=document.getElementById('my-map-note'); if(note) note.textContent='';
+}
+document.querySelectorAll('.country-card').forEach(function(card){
+  card.addEventListener('click', function(){ filterByCountry(card.getAttribute('data-country')); });
+  card.addEventListener('keydown', function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); filterByCountry(card.getAttribute('data-country')); } });
+});
+/* ---------- World map: marcadores com brilho, painel Top paises ---------- */
+var MAP_COORDS = {"Taiwan": [121.0, 23.5], "Alemanha": [10.0, 51.0], "França": [2.0, 46.0], "Turquia": [35.0, 39.0], "Itália": [12.5, 42.5], "Austrália": [133.0, -25.0], "Reino Unido": [-2.0, 54.0], "Irlanda": [-8.0, 53.0], "Eslováquia": [19.7, 48.7], "Estados Unidos": [-98.0, 39.0], "Brasil": [-52.0, -10.0], "Índia": [78.0, 21.0]};
+var MAP_LABEL_OFF = {"Estados Unidos": [0, -38], "Alemanha": [0, -44], "Taiwan": [40, -8], "Austrália": [0, 42], "França": [-70, 30], "Itália": [50, 34], "Turquia": [58, -6], "Reino Unido": [-78, -26], "Irlanda": [-84, 12], "Eslováquia": [64, -30], "Brasil": [-68, 8], "Índia": [54, -4]};
+var LIVE_COORDS = {"Japão":[138.0,36.0],"Países Baixos":[5.0,52.0],"Canadá":[-106.0,56.0],"Coreia do Sul":[128.0,36.0],"China":[104.0,35.0],"Rússia":[105.0,61.0],"Espanha":[-4.0,40.0],"Suíça":[8.0,47.0],"Áustria":[14.0,48.0],"Polônia":[19.0,52.0],"Suécia":[18.0,62.0],"Noruega":[10.0,60.0],"Dinamarca":[10.0,56.0],"Finlândia":[25.0,62.0],"Bélgica":[4.0,51.0],"Portugal":[-8.0,39.0],"Grécia":[23.0,38.0],"México":[-102.0,24.0],"Argentina":[-64.0,-35.0],"Chile":[-71.0,-32.0],"Colômbia":[-74.0,4.0],"África do Sul":[25.0,-29.0],"Egito":[30.0,27.0],"Arábia Saudita":[45.0,25.0],"Emirados Árabes Unidos":[54.0,24.0],"Israel":[35.0,31.0],"Nova Zelândia":[172.0,-42.0],"Singapura":[104.0,1.0],"Hong Kong":[114.0,22.0]};
+var LIVE_CODE = {"US":"Estados Unidos","DE":"Alemanha","TW":"Taiwan","AU":"Austrália","FR":"França","IT":"Itália","TR":"Turquia","GB":"Reino Unido","IE":"Irlanda","SK":"Eslováquia","BR":"Brasil","IN":"Índia","JP":"Japão","NL":"Países Baixos","CA":"Canadá","KR":"Coreia do Sul","CN":"China","RU":"Rússia","ES":"Espanha","CH":"Suíça","AT":"Áustria","PL":"Polônia","SE":"Suécia","NO":"Noruega","DK":"Dinamarca","FI":"Finlândia","BE":"Bélgica","PT":"Portugal","GR":"Grécia","MX":"México","AR":"Argentina","CL":"Chile","CO":"Colômbia","ZA":"África do Sul","EG":"Egito","SA":"Arábia Saudita","AE":"Emirados Árabes Unidos","IL":"Israel","NZ":"Nova Zelândia","SG":"Singapura","HK":"Hong Kong"};
+var MAP_SVGNS = 'http://www.w3.org/2000/svg';
+var lastSearchedCve = null, lastSearchedProd = '';
+function heatColor(n, mx){
+  if(mx<=1 || n>=mx) return '#ff2d2d';
+  var r=n/mx;
+  if(r>=0.6) return '#ff4d00'; if(r>=0.4) return '#ff6b1a';
+  if(r>=0.25) return '#ff8c00'; if(r>=0.12) return '#ffb020'; return '#ffd166';
+}
+function svgEl(tag, attrs, text){
+  var n=document.createElementNS(MAP_SVGNS, tag);
+  for(var k in attrs) n.setAttribute(k, attrs[k]);
+  if(text!=null) n.textContent=text; return n;
+}
+var lastMapCounts=null, lastMapTitle='', lastMapSource='', lastMapSuffix='';
+function renderMap(counts, titleHtml, sourceText, modeSuffix, selected){
+  lastMapCounts=counts; lastMapTitle=titleHtml; lastMapSource=sourceText;
+  lastMapSuffix=modeSuffix||' \u00b7 estimativa por origem do fornecedor';
+  var g=document.getElementById('map-markers'); if(!g) return;
+  g.textContent='';
+  var names=Object.keys(counts).filter(function(c){return counts[c]>0;});
+  var mx=names.reduce(function(m,c){return Math.max(m, counts[c]);}, 0);
+  names.sort(function(a,b){return counts[b]-counts[a];});
+  names.forEach(function(name){
+    var coord=MAP_COORDS[name]||LIVE_COORDS[name]; if(!coord) return;
+    var n=counts[name], x=Math.round((coord[0]+180)/360*1000*10)/10, y=Math.round((90-coord[1])/180*520*10)/10;
+    var r=13+Math.round(n/mx*16), col=heatColor(n, mx);
+    var mk=svgEl('g', {'class':'marker'+(selected===name?' selected':''),'data-country':name,'tabindex':'0','role':'button','aria-label':name+': '+n+' CVEs. Ativar para filtrar o Top 50.'});
+    mk.appendChild(svgEl('circle', {'class':'glow', cx:x, cy:y, r:r+9, fill:col}));
+    mk.appendChild(svgEl('circle', {'class':'pulse', cx:x, cy:y, r:r}));
+    mk.appendChild(svgEl('circle', {'class':'pin', cx:x, cy:y, r:r, fill:col}));
+    mk.appendChild(svgEl('text', {'class':'pin-num', x:x, y:y+5, 'text-anchor':'middle'}, String(n)));
+    var off=MAP_LABEL_OFF[name]||[0,-34], lx=Math.round((x+off[0])*10)/10, ly=Math.round((y+off[1])*10)/10;
+    var label=name+' · '+n, w=Math.round(label.length*7.4+20);
+    mk.appendChild(svgEl('line', {'class':'leader', x1:x, y1:y, x2:lx, y2:ly}));
+    var gl=svgEl('g', {'class':'pin-label', transform:'translate('+lx+','+ly+')'});
+    gl.appendChild(svgEl('rect', {x:-w/2, y:-13, width:w, height:25, rx:12}));
+    gl.appendChild(svgEl('text', {y:4, 'text-anchor':'middle'}, label));
+    mk.appendChild(gl);
+    mk.addEventListener('click', function(){ filterByCountry(name); });
+    mk.addEventListener('keydown', function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); filterByCountry(name); } });
+    g.appendChild(mk);
+  });
+  var mode=document.getElementById('map-mode');
+  if(mode){ mode.textContent=''; var st=document.createElement('strong'); st.textContent=titleHtml; mode.appendChild(st); mode.appendChild(document.createTextNode(lastMapSuffix)); }
+  var src=document.getElementById('map-source'); if(src) src.textContent=sourceText;
+  var total=names.reduce(function(s,c){return s+counts[c];}, 0);
+  var ttl=document.getElementById('map-top-title');
+  if(ttl) ttl.textContent='Top países — '+titleHtml;
+  var listEl=document.getElementById('map-top-list'); if(listEl){
+    listEl.textContent='';
+    if(!names.length){ listEl.appendChild(document.createTextNode('Nenhum país identificado para esta CVE.')); }
+    names.slice(0,10).forEach(function(name){
+      var b=document.createElement('button'); b.type='button'; b.className='top-row'+(selected===name?' selected':'');
+      var nm1=document.createElement('span'); nm1.className='top-name'; nm1.textContent=name; b.appendChild(nm1);
+      var tr=document.createElement('span'); tr.className='top-track';
+      var fl=document.createElement('span'); fl.className='top-fill'; fl.style.width=Math.round(counts[name]/mx*100)+'%'; tr.appendChild(fl); b.appendChild(tr);
+      var nm=document.createElement('span'); nm.className='top-num'; nm.textContent=String(counts[name]); b.appendChild(nm);
+      b.addEventListener('click', function(){ filterByCountry(name); });
+      listEl.appendChild(b);
+    });
+  }
+  var tot=document.getElementById('map-total');
+  if(tot) tot.textContent=total?('Total: '+total+' CVE(s) com país identificado.'):'';
+}
+function resetMap(){
+  renderMap({"Taiwan": 4, "Alemanha": 6, "França": 2, "Turquia": 1, "Itália": 2, "Austrália": 3, "Reino Unido": 1, "Irlanda": 1, "Eslováquia": 1, "Estados Unidos": 10, "Brasil": 1, "Índia": 1}, 'Top 50 — todas as CVEs',
+    'Fonte: origem/sede do fornecedor (aproximado). Não são contagens de hosts expostos.');
+}
+function updateMapForCve(cveId, prodText){
+  lastSearchedCve=(cveId||'').toUpperCase(); lastSearchedProd=prodText||'';
+  var country=COUNTRY_OF[lastSearchedCve] || inferCountry(lastSearchedProd);
+  var counts={}; if(country && country!=='Não identificado') counts[country]=1;
+  renderMap(counts, lastSearchedCve+' — '+(prodText||'CVE pesquisada'),
+    country && country!=='Não identificado'
+      ? 'Estimativa: país de origem/sede do fornecedor ('+country+'). Não é contagem de hosts ao vivo.'
+      : 'Estimativa indisponível: país do fornecedor não identificado para esta CVE.');
+  tryLiveCounts();
+}
+function updateMapFromVulns(vulns){
+  var counts={}, first=null;
+  (vulns||[]).forEach(function(v){
+    if(!v.cve) return; if(!first) first=v.cve;
+    var prod=''; try{ prod=products(v.cve).join(' '); }catch(_){}
+    var c=COUNTRY_OF[(v.cve.id||'').toUpperCase()] || inferCountry(prod);
+    if(c && c!=='Não identificado') counts[c]=(counts[c]||0)+1;
+  });
+  if(!first) return;
+  lastSearchedCve=(first.id||'').toUpperCase();
+  renderMap(counts, (vulns.length===1? lastSearchedCve : vulns.length+' CVEs encontradas'),
+    'Estimativa por origem/sede do fornecedor (aproximado). Não é contagem de hosts ao vivo.');
+  if(vulns.length===1) tryLiveCounts();
+}
+function updateMapFromTop50List(list){
+  var counts={};
+  (list||[]).forEach(function(e){ var c=COUNTRY_OF[e.cve]; if(c && c!=='Não identificado') counts[c]=(counts[c]||0)+1; });
+  renderMap(counts, list.length===1? (list[0].cve+' — '+(list[0].prod||'')) : list.length+' CVEs do Top 50',
+    'Estimativa por origem/sede do fornecedor (aproximado). Não é contagem de hosts ao vivo.');
+
+}
+document.getElementById('map-reset').addEventListener('click', function(){
+  var q2=document.getElementById('q'); if(q2) q2.value='';
+  clearCountryFilter();
+  document.getElementById('map').scrollIntoView();
+});
+/* Click a Top 50 CVE card -> highlight its country on the map */
+document.getElementById('list').addEventListener('click', function(ev){
+  if(ev.target.closest('a,button')) return;
+  var card=ev.target.closest('.card'); if(!card) return;
+  var idEl=card.querySelector('.cve-id'); if(!idEl) return;
+  var id=idEl.textContent.trim(), country=COUNTRY_OF[id];
+  var note=document.getElementById('my-map-note');
+  if(!country || country==='Não identificado'){
+    if(note) note.textContent=id+': país do fornecedor não identificado — sem destaque no mapa.';
+    return;
+  }
+  selectedCountry=country;
+  if(lastMapCounts) renderMap(lastMapCounts, lastMapTitle, lastMapSource, lastMapSuffix, country);
+  highlightCountry(country);
+  if(note) note.textContent=id+' — país destacado no mapa: '+country+'. Clique no país para filtrar o Top 50 por ele.';
+  document.getElementById('map').scrollIntoView();
+});
+
+/* ---------- Contagens ao vivo (opcional): chave só no navegador ---------- */
+var LIVE_KEY='top50-live-key-v4';
+var LIVE_API='https://api.shodan.io/shodan/host/count';
+function liveKey(){
+  try{ return localStorage.getItem(LIVE_KEY)||''; }catch(_){ return ''; }
+}
+function liveStatus(msg){ var s=document.getElementById('live-status'); if(s) s.textContent=msg; }
+function tryLiveCounts(){
+  var key=liveKey(); if(!key) return false;
+  var cve=lastSearchedCve; if(!cve) return false;
+  liveStatus('Consultando as contagens ao vivo para '+cve+'…');
+  var url=LIVE_API+'?query='+encodeURIComponent('vuln:'+cve)+'&facets=country&key='+encodeURIComponent(key);
+  fetch(url, {headers:{'Accept':'application/json'}}).then(function(res){
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    return res.json();
+  }).then(function(data){
+    var counts={};
+    var facets=(data.facets||{}).country||[];
+    facets.forEach(function(f){
+      var name=LIVE_CODE[f.value]||f.value;
+      if(name && typeof f.count==='number' && f.count>0) counts[name]=f.count;
+    });
+    if(!Object.keys(counts).length){ liveStatus('A fonte externa não retornou países para '+cve+'. Mantida a estimativa por origem do fornecedor.'); return; }
+    renderMap(counts, cve+' — AO VIVO',
+      'Fonte externa de hosts expostos — hosts expostos por país (geolocalização por IP). Não significa vulnerabilidade confirmada; alguns hosts já podem estar corrigidos. Total: '+(data.total||'—')+' hosts.',
+      ' \u00b7 AO VIVO — hosts expostos por país');
+    liveStatus('AO VIVO: '+(data.total||Object.keys(counts).length)+' hosts expostos para '+cve+'.');
+  }).catch(function(err){
+    liveStatus('Não foi possível consultar as contagens ao vivo ('+(err&&err.message?err.message:'erro')+'). Verifique a chave. Mantida a estimativa por origem do fornecedor.');
+  });
+  return true;
+}
+(function(){
+  var keyEl=document.getElementById('live-key'), saveBtn=document.getElementById('live-save'),
+      clearBtn2=document.getElementById('live-clear'), liveBtn=document.getElementById('live-run');
+  if(!keyEl) return;
+  if(liveKey()){ keyEl.value=liveKey(); liveStatus('Chave salva neste navegador.'); }
+  if(saveBtn) saveBtn.addEventListener('click', function(){
+    var v=(keyEl.value||'').trim();
+    if(!v){ liveStatus('Cole a sua chave da API de hosts expostos para salvar.'); return; }
+    try{ localStorage.setItem(LIVE_KEY, v); }catch(_){}
+    liveStatus('Chave salva só neste navegador.');
+  });
+  if(clearBtn2) clearBtn2.addEventListener('click', function(){
+    try{ localStorage.removeItem(LIVE_KEY); }catch(_){}
+    keyEl.value=''; liveStatus('Chave apagada deste navegador.');
+  });
+  if(liveBtn) liveBtn.addEventListener('click', function(){
+    if(!liveKey()){ liveStatus('Para buscar ao vivo, primeiro salve a sua chave da API. Sem chave, o mapa mostra a estimativa por origem do fornecedor.'); return; }
+    if(!lastSearchedCve){ liveStatus('Pesquise uma CVE primeiro (ex.: CVE-2026-145717) e depois clique em “Buscar ao vivo”.'); return; }
+    tryLiveCounts();
+  });
+})();
+var MY_KEY='top50-my-cves-v4';
+function myLoad(){
+  try{ var v=JSON.parse(localStorage.getItem(MY_KEY)||'[]'); return Array.isArray(v)?v:[]; }catch(_){ return []; }
+}
+function mySave(list){ try{ localStorage.setItem(MY_KEY, JSON.stringify(list)); }catch(_){} }
+function myRender(){
+  var ul=document.getElementById('my-list'); if(!ul) return;
+  var list=myLoad(); ul.textContent='';
+  var empty=document.getElementById('my-empty'); if(empty) empty.style.display=list.length?'none':'';
+  list.forEach(function(it){
+    var li=document.createElement('li');
+    var tx=document.createElement('span');
+    tx.textContent=it.cve+' \u2014 '+it.domain+' ('+(it.country||'Não identificado')+')';
+    li.appendChild(tx);
+    var rm=document.createElement('button'); rm.type='button'; rm.className='remove'; rm.textContent='Remover';
+    rm.addEventListener('click', function(){
+      mySave(myLoad().filter(function(x){ return x.cve!==it.cve; })); myRender();
+    });
+    li.appendChild(rm); ul.appendChild(li);
+  });
+}
+document.getElementById('add-btn').addEventListener('click', function(){
+  var cveEl=document.getElementById('add-cve-id'), domEl=document.getElementById('add-domain'),
+      st=document.getElementById('add-status');
+  var cve=(cveEl.value||'').trim().toUpperCase(), dom=(domEl.value||'').trim();
+  if(!/^CVE-\d{4}-\d{4,7}$/.test(cve)){ st.textContent='Formato de CVE inválido. Use CVE-AAAA-NNNNN, ex.: CVE-2026-142748.'; st.classList.add('error'); return; }
+  if(!dom){ st.textContent='Informe o domínio, a empresa ou a tecnologia vulnerável.'; st.classList.add('error'); return; }
+  st.classList.remove('error');
+  var list=myLoad();
+  if(list.some(function(i){return i.cve===cve;})){ st.textContent=cve+' já está na sua lista.'; return; }
+  var country=inferCountry(dom);
+  var localTop=null; try{ localTop=TOP50.find(function(e){return e.cve===cve;}); }catch(_){}
+  if(localTop && COUNTRY_OF[cve]) country=COUNTRY_OF[cve];
+  list.push({cve:cve, domain:dom, country:country});
+  mySave(list); myRender();
+  st.textContent=cve+' adicionada ('+dom+') — país: '+country+'. Salva só neste navegador.';
+  cveEl.value=''; domEl.value=''; cveEl.focus();
+});
+myRender();
+resetMap();
+
 })();
 </script>
 </body>
