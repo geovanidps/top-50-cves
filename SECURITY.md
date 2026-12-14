@@ -46,6 +46,8 @@ CVE antes de ser aplicada em qualquer ambiente.
 
 ## v4 (homologação)
 
+## v3 (homologação)
+
 - O mapa mundial usa apenas dados públicos de país do fornecedor (sede/origem, aproximado). Não coleta localização do visitante.
 - "Adicionar CVE e domínio" salva apenas no navegador do visitante (localStorage). Nada é enviado a nenhum servidor. O visitante pode apagar a qualquer momento removendo os itens da lista.
 - A consulta ao vivo continua usando apenas a API pública do NVD (e a MITRE CVE API como fallback), sem chave.

@@ -1,14 +1,17 @@
-# Top 50 CVEs mais recentes — v4 (homologação)
+# Top 50 CVEs mais recentes
 
-Versão de homologação — **não publicada no GitHub**. Esta pasta é só para revisão antes de publicar.
+Atualizado em 14/12/2026 (segunda-feira, 05h America/Sao_Paulo).
 
-- **Site:** https://geovanidps.github.io/top-50-cves/ (versão atual, v2)
+- **Site:** https://geovanidps.github.io/top-50-cves/
 - **Atualização do Top 50:** toda segunda-feira às 05h (America/Sao_Paulo)
 - **Fontes:** NVD, CISA KEV e advisories dos fornecedores
 - **Método:** ranking por dia de publicação mais recente, depois CVSS decrescente
 
 ## O que tem na v4
 
+## O que tem na v4
+
+- **Tema:** o tema original da página de produção (v2), sem alterações de fundo/cores
 - `index.html` — Top 50 + consulta ao vivo de qualquer CVE no NVD
 - **Estatísticas:** por CVSS, por data, por tipo de produto e por CWE, com barras em CSS puro
 - **Mapa mundial:** mapa escuro, marcadores com brilho em vermelho/laranja por quantidade e painel lateral "Top países" com contagem e barra. Ao pesquisar uma CVE, o mapa atualiza para ela. Os números são uma ESTIMATIVA: país de origem / sede do fornecedor (aproximado), não hosts ao vivo. Países sem identificação não aparecem no mapa e são listados à parte
