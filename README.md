@@ -1,6 +1,6 @@
 # Top 50 CVEs mais recentes
 
-Atualizado em 14/12/2026 (segunda-feira, 05h America/Sao_Paulo).
+Atualizado em 21/12/2026 (segunda-feira, 05h America/Sao_Paulo).
 
 - **Site:** https://geovanidps.github.io/top-50-cves/
 - **Atualização do Top 50:** toda segunda-feira às 05h (America/Sao_Paulo)
